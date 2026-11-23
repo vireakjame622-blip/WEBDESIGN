@@ -3,26 +3,117 @@
    ========================================================================== */
 
 function renderPublicNavbar(activeRoute) {
+  const exploreOpen = UIState.openDropdown === 'nav-explore';
+  const exploreActive = activeRoute === 'public-jobs' || activeRoute === 'companies' || activeRoute === 'public-job-details';
+  const firstJobId = AppState.jobs[0] ? AppState.jobs[0].id : '';
+  const mobileOpen = UIState.mobileNavOpen;
+  const accExplore = UIState.mobileAccordions.explore;
+  const accPortals = UIState.mobileAccordions.portals;
+
   return `
-    <header class="public-nav" id="public-nav">
+    <header class="public-nav ${mobileOpen ? 'mobile-open' : ''}" id="public-nav">
       <div class="container public-nav-inner">
         ${renderBrandLogo(true)}
 
+        <!-- Desktop Parent -> Child Navigation -->
         <nav class="public-nav-links" aria-label="Main navigation">
           <button type="button" class="nav-link ${activeRoute === 'landing' ? 'active' : ''}" data-nav="landing">Home</button>
-          <button type="button" class="nav-link ${activeRoute === 'public-jobs' ? 'active' : ''}" data-nav="public-jobs">Find Jobs</button>
-          <button type="button" class="nav-link ${activeRoute === 'companies' ? 'active' : ''}" data-nav="companies">Companies</button>
+
+          <div class="top-dropdown nav-dropdown ${exploreOpen ? 'open' : ''}">
+            <button type="button" class="nav-link nav-parent-link ${exploreActive ? 'active' : ''}" data-toggle-dropdown="nav-explore" aria-expanded="${exploreOpen}">
+              <span>Explore</span>
+              <span class="chevron-icon">${icon('chevronDown')}</span>
+            </button>
+            <div class="top-dropdown-menu top-dropdown-light top-dropdown-left" role="menu">
+              <div class="dropdown-group-label">Opportunities &amp; Tools</div>
+              <button type="button" class="dropdown-child-item ${activeRoute === 'public-jobs' ? 'active' : ''}" data-nav="public-jobs">
+                <span class="child-icon">${icon('search')}</span>
+                <span class="child-text"><strong>Find Jobs &amp; Internships</strong><small>Filter CADT roles across Cambodia</small></span>
+              </button>
+              <button type="button" class="dropdown-child-item ${activeRoute === 'companies' ? 'active' : ''}" data-nav="companies">
+                <span class="child-icon">${icon('building')}</span>
+                <span class="child-text"><strong>Companies Directory</strong><small>Verified Cambodian tech employers</small></span>
+              </button>
+              <button type="button" class="dropdown-child-item" data-skill-check="${firstJobId}">
+                <span class="child-icon">${icon('sparkles')}</span>
+                <span class="child-text"><strong>Skill-Gap Checker</strong><small>Compare your skills &amp; match score</small></span>
+              </button>
+            </div>
+          </div>
+
           <button type="button" class="nav-link ${activeRoute === 'about' ? 'active' : ''}" data-nav="about">About</button>
         </nav>
 
         <div class="public-nav-actions">
-          <button type="button" class="btn btn-outline btn-sm" id="open-login-btn">Login</button>
-          <button type="button" class="btn btn-primary btn-sm" id="open-signup-btn">Sign Up</button>
+          <button type="button" class="btn btn-outline btn-sm" id="open-login-btn" data-auth-modal="login">Login</button>
+          <button type="button" class="btn btn-primary btn-sm" id="open-signup-btn" data-auth-modal="signup">Sign Up</button>
         </div>
 
-        <button type="button" class="mobile-menu-toggle" id="public-mobile-toggle" aria-label="Toggle Menu">
-          ${icon('menu')}
-        </button>
+        <div class="mobile-nav-right">
+          <button type="button" class="btn btn-primary btn-sm mobile-quick-login" data-auth-modal="login">Login</button>
+          <button type="button" class="mobile-menu-toggle" id="public-mobile-toggle" aria-label="Toggle Menu" aria-expanded="${mobileOpen}">
+            ${mobileOpen ? icon('x') : icon('menu')}
+          </button>
+        </div>
+      </div>
+
+      <!-- Phone Parent -> Child Expandable Drawer -->
+      <div class="mobile-nav-drawer ${mobileOpen ? 'open' : ''}">
+        <div class="container mobile-drawer-inner">
+          <button type="button" class="mobile-nav-item ${activeRoute === 'landing' ? 'active' : ''}" data-nav="landing">
+            <span class="items-center" style="gap:10px;">${icon('home')} Home</span>
+          </button>
+
+          <!-- Parent: Explore -->
+          <div class="mobile-accordion ${accExplore ? 'open' : ''}">
+            <button type="button" class="mobile-parent-trigger" data-toggle-accordion="explore" aria-expanded="${accExplore}">
+              <span class="items-center" style="gap:10px;">${icon('search')} <strong>Explore</strong></span>
+              <span class="chevron-icon">${icon('chevronDown')}</span>
+            </button>
+            <div class="mobile-children-list">
+              <button type="button" class="mobile-child-item ${activeRoute === 'public-jobs' ? 'active' : ''}" data-nav="public-jobs">
+                ${icon('briefcase')} <span>Find Jobs &amp; Internships</span>
+              </button>
+              <button type="button" class="mobile-child-item ${activeRoute === 'companies' ? 'active' : ''}" data-nav="companies">
+                ${icon('building')} <span>Companies Directory</span>
+              </button>
+              <button type="button" class="mobile-child-item" data-skill-check="${firstJobId}">
+                ${icon('sparkles')} <span>Skill-Gap Checker</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Parent: Switch Portal -->
+          <div class="mobile-accordion ${accPortals ? 'open' : ''}">
+            <button type="button" class="mobile-parent-trigger" data-toggle-accordion="portals" aria-expanded="${accPortals}">
+              <span class="items-center" style="gap:10px;">${icon('layers')} <strong>Switch Portal</strong></span>
+              <span class="chevron-icon">${icon('chevronDown')}</span>
+            </button>
+            <div class="mobile-children-list">
+              <button type="button" class="mobile-child-item" data-switch-role="student" data-nav="student-dashboard">
+                ${icon('graduation')} <span>Student Portal</span>
+              </button>
+              <button type="button" class="mobile-child-item" data-switch-role="company" data-nav="company-dashboard">
+                ${icon('building')} <span>Company Portal</span>
+              </button>
+              <button type="button" class="mobile-child-item" data-switch-role="admin" data-nav="admin-dashboard">
+                ${icon('shield')} <span>Admin Dashboard</span>
+              </button>
+              <button type="button" class="mobile-child-item" data-switch-role="design-system" data-nav="design-system">
+                ${icon('palette')} <span>Design System &amp; Mobile</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="button" class="mobile-nav-item ${activeRoute === 'about' ? 'active' : ''}" data-nav="about">
+            <span class="items-center" style="gap:10px;">${icon('user')} About CareerConnect</span>
+          </button>
+
+          <div class="mobile-drawer-actions">
+            <button type="button" class="btn btn-outline btn-block" data-auth-modal="login">Login</button>
+            <button type="button" class="btn btn-primary btn-block" data-auth-modal="signup">Create Free Account</button>
+          </div>
+        </div>
       </div>
     </header>
   `;
@@ -100,86 +191,129 @@ function renderLandingPage() {
   return `
     ${renderPublicNavbar('landing')}
     <main>
-      <!-- Hero Section -->
-      <section class="hero">
+      <!-- Modern Hero Section -->
+      <section class="hero hero-modern">
         <div class="container hero-grid">
-          <div>
+          <div class="hero-content">
             <div class="hero-eyebrow">
-              ${icon('graduation')} Built for CADT & Cambodian University Students
+              <span class="eyebrow-dot"></span>
+              <span>${icon('graduation')} CADT &amp; Cambodian University Tech Hub</span>
             </div>
-            <h1 class="hero-title">Find Your Future <span>Career Today.</span></h1>
+            <h1 class="hero-title">
+              Launch Your Future in <span class="gradient-text">Cambodia's Tech Ecosystem</span>
+            </h1>
             <p class="hero-desc">
-              Discover verified internships, part-time developer roles, and graduate opportunities tailored to your major, technical skills, and career goals across Cambodia.
+              Connect directly with Cambodia's leading tech employers, fintech pioneers, and innovative startups. Tailored for CADT &amp; university students to discover verified internships, graduate roles, and fast-track career opportunities.
             </p>
 
             <form class="hero-search-box" id="hero-search-form">
               <div class="input-icon-wrap">
                 <span class="input-icon">${icon('search')}</span>
-                <input type="text" class="form-control" id="hero-search-input" placeholder="Job title, skills (e.g. React, Python), or company..." />
+                <input type="text" class="form-control" id="hero-search-input" placeholder="Search roles (e.g. Frontend, Data Science, Flutter, React)..." />
               </div>
               <div class="hero-search-divider"></div>
-              <div style="min-width:140px;">
-                <select class="form-control" id="hero-location-select" style="border:none;background:transparent;">
+              <div class="hero-location-wrap">
+                <span class="input-icon">${icon('mapPin')}</span>
+                <select class="form-control" id="hero-location-select" aria-label="Select location">
                   <option value="All">All Locations</option>
                   <option value="Phnom Penh">Phnom Penh</option>
-                  <option value="Hybrid">Hybrid</option>
+                  <option value="Hybrid">Hybrid (Phnom Penh)</option>
                   <option value="Remote">Remote</option>
                 </select>
               </div>
-              <button type="submit" class="btn btn-primary">Search Jobs</button>
+              <button type="submit" class="btn btn-primary hero-submit-btn">
+                <span>Find Jobs</span>
+                ${icon('arrowRight')}
+              </button>
             </form>
 
             <div class="hero-popular-searches">
-              <span>Popular:</span>
+              <span class="popular-label">Popular for CADT:</span>
               <button type="button" class="quick-chip" data-quick-search="Frontend">Frontend Intern</button>
               <button type="button" class="quick-chip" data-quick-search="UI/UX">UI/UX Design</button>
               <button type="button" class="quick-chip" data-quick-search="Python">Data Science</button>
+              <button type="button" class="quick-chip" data-quick-search="Mobile">Mobile Dev</button>
               <button type="button" class="quick-chip" data-quick-search="Cybersecurity">Cybersecurity</button>
+            </div>
+
+            <div class="hero-trust-badges">
+              <div class="trust-badge-item">
+                <span class="trust-badge-num">450+</span>
+                <span class="trust-badge-lbl">CADT Students Placed</span>
+              </div>
+              <div class="trust-badge-divider"></div>
+              <div class="trust-badge-item">
+                <span class="trust-badge-num">98%</span>
+                <span class="trust-badge-lbl">Placement Success</span>
+              </div>
+              <div class="trust-badge-divider"></div>
+              <div class="trust-badge-item">
+                <span class="trust-badge-num">${AppState.companies.filter(c => c.verified).length}+</span>
+                <span class="trust-badge-lbl">Verified Employers</span>
+              </div>
             </div>
           </div>
 
-          <div class="hero-visual-card">
-            <div class="flex-between mb-md">
-              <div>
-                <span class="badge badge-blue">Live Campus Hiring</span>
-                <h3 style="margin-top:8px;font-size:1.1rem;">Matched for CADT Majors</h3>
-              </div>
-              <span class="badge badge-green">Updated Today</span>
-            </div>
+          <!-- Hero Visual Showcase with Graduation Photo & Floating Glass Cards -->
+          <div class="hero-visual-showcase">
+            <div class="grad-card-frame">
+              <img src="assets/hero-graduation.jpg" alt="CADT Graduates launching careers" class="grad-photo-img" />
+              <div class="grad-photo-overlay"></div>
 
-            <div class="flex" style="flex-direction:column;gap:12px;">
-              ${activeJobs.slice(0, 3).map(j => {
-                const c = getCompany(j.companyId);
-                return `
-                  <div class="card card-compact card-interactive" style="cursor:pointer;" data-open-job="${j.id}">
-                    <div class="flex-between">
-                      <div class="items-center" style="gap:12px;">
-                        <div class="company-logo" style="width:40px;height:40px;font-size:0.85rem;background:${c.color}">${escapeHtml(c.initials)}</div>
-                        <div>
-                          <div class="font-semibold text-sm" style="color:var(--color-secondary);">${escapeHtml(j.title)}</div>
-                          <div class="text-xs text-muted">${escapeHtml(c.name)} • ${escapeHtml(j.location)}</div>
-                        </div>
-                      </div>
-                      ${jobTypeBadge(j.jobType)}
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
+              <!-- Floating Glass Badge: Top Right Live Status -->
+              <div class="floating-glass-badge float-top-right">
+                <span class="live-dot-pulse"></span>
+                <span>Live Campus Hiring 2026</span>
+              </div>
 
-            <div class="hero-stat-row">
-              <div>
-                <div class="hero-stat-val">${activeJobs.length}+</div>
-                <div class="hero-stat-label">Active Openings</div>
+              <!-- Floating Glass Card: Top Left CADT Success -->
+              <div class="floating-glass-card float-top-left">
+                <div class="glass-card-icon">🎓</div>
+                <div>
+                  <div class="glass-card-title">CADT Class of 2026</div>
+                  <div class="glass-card-sub">98% Employed in Tech &amp; CS</div>
+                </div>
               </div>
-              <div>
-                <div class="hero-stat-val">${AppState.companies.filter(c => c.verified).length}+</div>
-                <div class="hero-stat-label">Verified Employers</div>
+
+              <!-- Floating Glass Card: Bottom Right Partner Hiring -->
+              <div class="floating-glass-card float-bottom-right">
+                <div class="glass-partner-header">
+                  <span class="glass-card-title">Top Hiring Partners</span>
+                  <span class="badge badge-green" style="font-size:0.68rem;padding:2px 6px;">Active</span>
+                </div>
+                <div class="glass-partner-logos">
+                  <img src="assets/logos/wingbank.png" alt="Wing Bank" title="Wing Bank" />
+                  <img src="assets/logos/ababank.png" alt="ABA Bank" title="ABA Bank" />
+                  <img src="assets/logos/smart.png" alt="Smart Axiata" title="Smart Axiata" />
+                  <img src="assets/logos/pathmazing.png" alt="Pathmazing" title="Pathmazing" />
+                </div>
+                <div class="glass-card-sub" style="margin-top:6px;">
+                  <strong>${activeJobs.length}+</strong> Openings for CADT Interns
+                </div>
               </div>
-              <div>
-                <div class="hero-stat-val">94%</div>
-                <div class="hero-stat-label">CADT Skill Match</div>
+
+              <!-- Floating Glass Badge: Bottom Left Skill Gap Match -->
+              <div class="floating-glass-badge float-bottom-left" data-skill-check="${activeJobs[0] ? activeJobs[0].id : ''}" style="cursor:pointer;" title="Click to test Skill-Gap Checker">
+                <span class="sparkle-icon">${icon('sparkles')}</span>
+                <span>Smart Skill Match: <strong>94% Avg</strong></span>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Partner Employers Strip -->
+      <section class="partner-strip">
+        <div class="container">
+          <div class="partner-strip-inner">
+            <span class="partner-strip-label">Hiring CADT Talent:</span>
+            <div class="partner-pills">
+              ${AppState.companies.filter(c => c.verified).map(c => `
+                <button type="button" class="partner-pill" data-quick-search="${escapeHtml(c.name.split(' ')[0])}" title="Browse openings at ${escapeHtml(c.name)}">
+                  ${renderCompanyLogo(c, 'xs')}
+                  <span>${escapeHtml(c.name)}</span>
+                </button>
+              `).join('')}
             </div>
           </div>
         </div>
@@ -322,7 +456,7 @@ function renderCompaniesDirectoryPage() {
               <div class="card card-interactive flex" style="flex-direction:column;justify-content:space-between;gap:16px;">
                 <div>
                   <div class="flex-between mb-md">
-                    <div class="company-logo company-logo-lg" style="background:${c.color}">${escapeHtml(c.initials)}</div>
+                    ${renderCompanyLogo(c, 'lg')}
                     ${c.verified ? `<span class="badge badge-green">${icon('check')} Verified</span>` : `<span class="badge badge-amber">Pending Verification</span>`}
                   </div>
                   <h3 style="font-size:1.1rem;">${escapeHtml(c.name)}</h3>

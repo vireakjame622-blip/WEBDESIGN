@@ -9,8 +9,26 @@ const UIState = {
   adminTab: 'overview',
   adminSearch: '',
   mobilePreviewTab: 'm-dashboard',
-  sidebarOpen: false
+  sidebarOpen: false,
+  jobViewMode: 'cards',
+  mobileFiltersOpen: false,
+  openDropdown: null,       // 'portals' | 'tools' | 'nav-explore' | null
+  mobileNavOpen: false,
+  mobileAccordions: { explore: true, portals: false },
+  theme: localStorage.getItem('careerconnect_theme') || 'light'
 };
+
+function applyTheme() {
+  document.documentElement.dataset.theme = UIState.theme;
+  localStorage.setItem('careerconnect_theme', UIState.theme);
+}
+
+function toggleTheme() {
+  UIState.theme = UIState.theme === 'dark' ? 'light' : 'dark';
+  applyTheme();
+  renderApp();
+  showToast(`Switched to ${UIState.theme === 'dark' ? 'Dark' : 'Light'} Mode.`, 'info');
+}
 
 function switchRole(role, defaultRoute) {
   AppState.role = role;
@@ -28,6 +46,8 @@ function switchRole(role, defaultRoute) {
     AppState.currentRoute = 'design-system';
   }
   UIState.sidebarOpen = false;
+  UIState.openDropdown = null;
+  UIState.mobileNavOpen = false;
   saveAppState();
   renderApp();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -35,24 +55,125 @@ function switchRole(role, defaultRoute) {
 
 function renderPrototypeBar() {
   const r = AppState.role;
+  const roleNames = {
+    guest: 'Public',
+    student: 'Student',
+    company: 'Company',
+    admin: 'Admin',
+    'design-system': 'Design System'
+  };
+  const activeLabel = roleNames[r] || 'Public';
+  const portalsOpen = UIState.openDropdown === 'portals';
+  const toolsOpen = UIState.openDropdown === 'tools';
+  const firstJobId = AppState.jobs[0] ? AppState.jobs[0].id : '';
+
   return `
-    <div class="prototype-bar">
+    <div class="prototype-bar" id="prototype-bar">
       <div class="prototype-bar-left">
-        <span class="prototype-badge">CAREERCONNECT UI/UX</span>
-        <div class="prototype-roles">
-          <button type="button" class="role-switch-btn ${r === 'guest' ? 'active' : ''}" data-switch-role="guest" data-nav="landing">Landing / Public</button>
-          <button type="button" class="role-switch-btn ${r === 'student' ? 'active' : ''}" data-switch-role="student" data-nav="student-dashboard">Student Portal</button>
-          <button type="button" class="role-switch-btn ${r === 'company' ? 'active' : ''}" data-switch-role="company" data-nav="company-dashboard">Company Portal</button>
-          <button type="button" class="role-switch-btn ${r === 'admin' ? 'active' : ''}" data-switch-role="admin" data-nav="admin-dashboard">Admin Dashboard</button>
+        <div class="proto-brand-pill">
+          <span class="proto-brand-dot"></span>
+          <span class="proto-brand-text">CAREERCONNECT</span>
+        </div>
+
+        <!-- Unified Parent Container for Portals (Desktop Segmented Control) -->
+        <div class="proto-parent-capsule prototype-roles-desktop" role="region" aria-label="Portal Navigator">
+          <span class="proto-parent-prefix">
+            ${icon('layers')}
+            <span>Portals:</span>
+          </span>
+          <div class="proto-segmented-tabs" role="tablist">
+            <button type="button" class="proto-segment ${r === 'guest' ? 'active' : ''}" data-switch-role="guest" data-nav="landing">
+              <span class="seg-icon">${icon('home')}</span>
+              <span>Landing</span>
+            </button>
+            <button type="button" class="proto-segment ${r === 'student' ? 'active' : ''}" data-switch-role="student" data-nav="student-dashboard">
+              <span class="seg-icon">${icon('graduation')}</span>
+              <span>Student</span>
+            </button>
+            <button type="button" class="proto-segment ${r === 'company' ? 'active' : ''}" data-switch-role="company" data-nav="company-dashboard">
+              <span class="seg-icon">${icon('building')}</span>
+              <span>Company</span>
+            </button>
+            <button type="button" class="proto-segment ${r === 'admin' ? 'active' : ''}" data-switch-role="admin" data-nav="admin-dashboard">
+              <span class="seg-icon">${icon('shield')}</span>
+              <span>Admin</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Phone / Tablet Parent -> Child Portal Switcher -->
+        <div class="top-dropdown proto-mobile-parent ${portalsOpen ? 'open' : ''}">
+          <button type="button" class="proto-parent-btn" data-toggle-dropdown="portals" aria-expanded="${portalsOpen}">
+            <span class="proto-parent-kicker">${icon('layers')} Portal:</span>
+            <strong>${activeLabel.replace(' Portal', '').replace(' Dashboard', '')}</strong>
+            <span class="chevron-icon">${icon('chevronDown')}</span>
+          </button>
+          <div class="top-dropdown-menu top-dropdown-left" role="menu">
+            <div class="dropdown-group-label">Select Active Portal (Parent &rarr; Child)</div>
+            <button type="button" class="dropdown-child-item ${r === 'guest' ? 'active' : ''}" data-switch-role="guest" data-nav="landing">
+              <span class="child-icon">${icon('home')}</span>
+              <span class="child-text"><strong>Landing / Public</strong><small>Hero, internships &amp; partner companies</small></span>
+              ${r === 'guest' ? `<span class="child-check">${icon('check')}</span>` : ''}
+            </button>
+            <button type="button" class="dropdown-child-item ${r === 'student' ? 'active' : ''}" data-switch-role="student" data-nav="student-dashboard">
+              <span class="child-icon">${icon('graduation')}</span>
+              <span class="child-text"><strong>Student Portal</strong><small>Dashboard, profile &amp; applications</small></span>
+              ${r === 'student' ? `<span class="child-check">${icon('check')}</span>` : ''}
+            </button>
+            <button type="button" class="dropdown-child-item ${r === 'company' ? 'active' : ''}" data-switch-role="company" data-nav="company-dashboard">
+              <span class="child-icon">${icon('building')}</span>
+              <span class="child-text"><strong>Company Portal</strong><small>Post roles &amp; review applicants</small></span>
+              ${r === 'company' ? `<span class="child-check">${icon('check')}</span>` : ''}
+            </button>
+            <button type="button" class="dropdown-child-item ${r === 'admin' ? 'active' : ''}" data-switch-role="admin" data-nav="admin-dashboard">
+              <span class="child-icon">${icon('shield')}</span>
+              <span class="child-text"><strong>Admin Dashboard</strong><small>Analytics &amp; moderation</small></span>
+              ${r === 'admin' ? `<span class="child-check">${icon('check')}</span>` : ''}
+            </button>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-child-item ${r === 'design-system' ? 'active' : ''}" data-switch-role="design-system" data-nav="design-system">
+              <span class="child-icon">${icon('palette')}</span>
+              <span class="child-text"><strong>Design System &amp; Mobile Simulator</strong><small>Interactive 390px iPhone preview</small></span>
+              ${r === 'design-system' ? `<span class="child-check">${icon('check')}</span>` : ''}
+            </button>
+          </div>
         </div>
       </div>
+
       <div class="prototype-bar-right">
-        <button type="button" class="role-switch-btn ${r === 'design-system' ? 'active' : ''}" data-switch-role="design-system" data-nav="design-system">
-          ${icon('palette')} Design System & Mobile
+        <button type="button" class="proto-action-btn" data-toggle-theme title="Toggle Light / Dark Theme" aria-label="Toggle Light / Dark Theme">
+          ${UIState.theme === 'dark' ? icon('sun') : icon('moon')}
+          <span class="hide-xs">${UIState.theme === 'dark' ? 'Light' : 'Dark'}</span>
         </button>
-        <button type="button" class="proto-action-btn" id="reset-demo-btn" title="Restore initial sample data">
-          Reset Demo
-        </button>
+
+        <!-- Parent -> Child Tools Menu -->
+        <div class="top-dropdown ${toolsOpen ? 'open' : ''}">
+          <button type="button" class="proto-action-btn proto-parent-tools" data-toggle-dropdown="tools" aria-expanded="${toolsOpen}">
+            ${icon('sliders')}
+            <span>Tools</span>
+            <span class="chevron-icon">${icon('chevronDown')}</span>
+          </button>
+          <div class="top-dropdown-menu top-dropdown-right" role="menu">
+            <div class="dropdown-group-label">Prototype &amp; UI Tools</div>
+            <button type="button" class="dropdown-child-item ${r === 'design-system' ? 'active' : ''}" data-switch-role="design-system" data-nav="design-system">
+              <span class="child-icon">${icon('palette')}</span>
+              <span class="child-text"><strong>Design System &amp; Mobile</strong><small>Tokens, components &amp; phone frame</small></span>
+            </button>
+            <button type="button" class="dropdown-child-item" data-skill-check="${firstJobId}">
+              <span class="child-icon">${icon('sparkles')}</span>
+              <span class="child-text"><strong>Skill-Gap Checker</strong><small>Interactive skill readiness score</small></span>
+            </button>
+            <button type="button" class="dropdown-child-item" data-toggle-theme>
+              <span class="child-icon">${UIState.theme === 'dark' ? icon('sun') : icon('moon')}</span>
+              <span class="child-text"><strong>Switch to ${UIState.theme === 'dark' ? 'Light' : 'Dark'} Mode</strong><small>Toggle interface theme</small></span>
+            </button>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-child-item dropdown-child-danger" id="reset-demo-btn">
+              <span class="child-icon">${icon('trash')}</span>
+              <span class="child-text"><strong>Reset Demo Data</strong><small>Restore initial CADT sample data</small></span>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   `;
@@ -99,7 +220,7 @@ function renderPortalShell(contentHtml) {
     ];
     profileBadgeHtml = `
       <div class="items-center" style="gap:10px;">
-        <div class="company-logo" style="width:36px;height:36px;font-size:0.78rem;background:${company.color}">${escapeHtml(company.initials)}</div>
+        ${renderCompanyLogo(company, 'sm')}
         <div class="text-xs">
           <div class="font-semibold" style="color:var(--color-secondary);">${escapeHtml(company.name)}</div>
           <div class="text-muted">Verified Employer</div>
@@ -166,20 +287,44 @@ function renderPortalShell(contentHtml) {
             </button>
             <span class="text-sm font-medium text-muted">${roleLabel}</span>
           </div>
-          <div class="items-center" style="gap:14px;">
+          <div class="items-center" style="gap:12px;">
+            <button type="button" class="btn btn-ghost btn-icon theme-toggle-btn" data-toggle-theme aria-label="Toggle dark mode" title="Toggle Theme">
+              ${UIState.theme === 'dark' ? icon('sun') : icon('moon')}
+            </button>
             ${profileBadgeHtml}
           </div>
         </header>
 
-        <main class="portal-content">
+        <main class="portal-content ${role === 'student' ? 'has-mobile-bottom-nav' : ''}">
           ${contentHtml}
         </main>
+
+        ${role === 'student' ? `
+          <nav class="portal-mobile-bottom-nav" aria-label="Student Mobile Navigation">
+            <button type="button" class="${route === 'student-dashboard' ? 'active' : ''}" data-nav="student-dashboard">
+              ${icon('home')}<span>Home</span>
+            </button>
+            <button type="button" class="${route === 'student-jobs' || route === 'student-job-details' ? 'active' : ''}" data-nav="student-jobs">
+              ${icon('search')}<span>Jobs</span>
+            </button>
+            <button type="button" class="${route === 'student-applications' ? 'active' : ''}" data-nav="student-applications">
+              ${icon('fileText')}<span>Applied</span>
+            </button>
+            <button type="button" class="${route === 'student-saved' ? 'active' : ''}" data-nav="student-saved">
+              ${icon('bookmark')}<span>Saved</span>
+            </button>
+            <button type="button" class="${route === 'student-profile' ? 'active' : ''}" data-nav="student-profile">
+              ${icon('user')}<span>Profile</span>
+            </button>
+          </nav>
+        ` : ''}
       </div>
     </div>
   `;
 }
 
 function renderApp() {
+  applyTheme();
   const root = document.getElementById('app-root');
   const route = AppState.currentRoute;
   const role = AppState.role;
@@ -212,7 +357,11 @@ function renderApp() {
     bodyHtml = renderPortalShell(renderAdminDashboard(UIState.adminTab, UIState.adminSearch));
   }
 
-  root.innerHTML = renderPrototypeBar() + bodyHtml;
+  root.innerHTML = renderPrototypeBar() + bodyHtml + `
+    <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Scroll to top" title="Back to top">
+      ${icon('arrowUp')}
+    </button>
+  `;
   attachDynamicHandlers();
 }
 
@@ -243,7 +392,9 @@ function attachDynamicHandlers() {
   const pubToggle = document.getElementById('public-mobile-toggle');
   if (pubToggle) {
     pubToggle.onclick = () => {
-      document.getElementById('public-nav').classList.toggle('mobile-open');
+      UIState.mobileNavOpen = !UIState.mobileNavOpen;
+      UIState.openDropdown = null;
+      renderApp();
     };
   }
 
@@ -704,6 +855,31 @@ function attachDynamicHandlers() {
 
 /* Global Delegated Click Listener */
 document.addEventListener('click', (e) => {
+  const authBtn = e.target.closest('[data-auth-modal]');
+  if (authBtn) {
+    UIState.openDropdown = null;
+    UIState.mobileNavOpen = false;
+    renderApp();
+    openAuthModal(authBtn.dataset.authModal);
+    return;
+  }
+
+  const dropToggle = e.target.closest('[data-toggle-dropdown]');
+  if (dropToggle) {
+    const id = dropToggle.dataset.toggleDropdown;
+    UIState.openDropdown = UIState.openDropdown === id ? null : id;
+    renderApp();
+    return;
+  }
+
+  const accToggle = e.target.closest('[data-toggle-accordion]');
+  if (accToggle) {
+    const key = accToggle.dataset.toggleAccordion;
+    UIState.mobileAccordions[key] = !UIState.mobileAccordions[key];
+    renderApp();
+    return;
+  }
+
   const roleSwitch = e.target.closest('[data-switch-role]');
   const navBtn = e.target.closest('[data-nav]');
   if (roleSwitch) {
@@ -713,6 +889,8 @@ document.addEventListener('click', (e) => {
   if (navBtn) {
     AppState.currentRoute = navBtn.dataset.nav;
     UIState.sidebarOpen = false;
+    UIState.openDropdown = null;
+    UIState.mobileNavOpen = false;
     saveAppState();
     renderApp();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -986,9 +1164,75 @@ document.addEventListener('click', (e) => {
     renderApp();
     return;
   }
+
+  if (e.target.closest('[data-toggle-theme]')) {
+    UIState.openDropdown = null;
+    toggleTheme();
+    return;
+  }
+
+  if (e.target.closest('[data-toggle-mobile-filters]')) {
+    UIState.mobileFiltersOpen = !UIState.mobileFiltersOpen;
+    renderApp();
+    return;
+  }
+
+  const jobViewBtn = e.target.closest('[data-job-view]');
+  if (jobViewBtn) {
+    UIState.jobViewMode = jobViewBtn.dataset.jobView;
+    renderApp();
+    return;
+  }
+
+  const skillCheckBtn = e.target.closest('[data-skill-check]');
+  if (skillCheckBtn) {
+    UIState.openDropdown = null;
+    UIState.mobileNavOpen = false;
+    renderApp();
+    openSkillGapModal(skillCheckBtn.dataset.skillCheck);
+    return;
+  }
+
+  const clearFilterBtn = e.target.closest('[data-clear-filter]');
+  if (clearFilterBtn) {
+    const key = clearFilterBtn.dataset.clearFilter;
+    if (key === 'search' || key === 'skill') AppState.jobFilters[key] = '';
+    else AppState.jobFilters[key] = 'All';
+    saveAppState();
+    renderApp();
+    return;
+  }
+
+  if (e.target.closest('#scroll-top-btn')) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+  // Close open dropdown if clicking outside of it
+  if (UIState.openDropdown && !e.target.closest('.top-dropdown')) {
+    UIState.openDropdown = null;
+    renderApp();
+  }
+});
+
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scroll-top-btn');
+  if (btn) btn.classList.toggle('visible', window.scrollY > 360);
+}, { passive: true });
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeModal();
+    if (UIState.openDropdown || UIState.mobileNavOpen) {
+      UIState.openDropdown = null;
+      UIState.mobileNavOpen = false;
+      renderApp();
+    }
+  }
 });
 
 document.addEventListener('DOMContentLoaded', () => {
+  applyTheme();
   const modalCloseBtn = document.getElementById('modal-close-btn');
   if (modalCloseBtn) modalCloseBtn.onclick = closeModal;
   const backdrop = document.getElementById('app-modal');

@@ -255,36 +255,69 @@ function renderFindJobsPage(isPublic = false) {
   const categories = AppState.categories.filter(c => c.active);
   const skills = getAllUniqueSkills();
 
+  const activeChips = [];
+  if (f.search) activeChips.push({ key: 'search', label: `Search: "${f.search}"` });
+  if (f.category !== 'All') activeChips.push({ key: 'category', label: f.category });
+  if (f.location !== 'All') activeChips.push({ key: 'location', label: f.location });
+  if (f.jobType !== 'All') activeChips.push({ key: 'jobType', label: f.jobType });
+  if (f.experience !== 'All') activeChips.push({ key: 'experience', label: f.experience });
+  if (f.skill) activeChips.push({ key: 'skill', label: `Skill: ${f.skill}` });
+
+  const viewMode = UIState.jobViewMode || 'cards';
+
   const inner = `
-    <div class="flex-between mb-lg" style="flex-wrap:wrap;">
+    <div class="flex-between mb-lg" style="flex-wrap:wrap;gap:12px;">
       <div>
         <h1 style="font-size:1.65rem;">Find Jobs & Internships</h1>
         <p class="text-muted text-sm">Showing <strong>${filtered.length}</strong> open position${filtered.length === 1 ? '' : 's'} across Cambodia</p>
       </div>
-      <div class="items-center" style="gap:8px;">
-        ${(f.search || f.category !== 'All' || f.location !== 'All' || f.jobType !== 'All' || f.experience !== 'All' || f.skill) ? `
-          <button type="button" class="btn btn-outline btn-sm" id="reset-job-filters-btn">Reset All Filters</button>
+      <div class="items-center" style="gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-sm mobile-filter-toggle" data-toggle-mobile-filters>
+          ${icon('filter')} ${UIState.mobileFiltersOpen ? 'Hide Filters' : 'Filters'}
+          ${activeChips.length ? `<span class="badge badge-blue" style="padding:1px 7px;font-size:0.7rem;">${activeChips.length}</span>` : ''}
+        </button>
+
+        <div class="view-toggle-group" role="group" aria-label="View mode">
+          <button type="button" class="view-toggle-btn ${viewMode === 'cards' ? 'active' : ''}" data-job-view="cards" title="Card View">
+            ${icon('grid')} Cards
+          </button>
+          <button type="button" class="view-toggle-btn ${viewMode === 'table' ? 'active' : ''}" data-job-view="table" title="Table View">
+            ${icon('list')} Table
+          </button>
+        </div>
+
+        ${activeChips.length ? `
+          <button type="button" class="btn btn-outline btn-sm" id="reset-job-filters-btn">Reset All</button>
         ` : ''}
       </div>
     </div>
 
     <!-- Top Search Bar -->
-    <div class="card card-compact mb-lg">
+    <div class="card card-compact mb-md">
       <div class="flex" style="gap:12px;flex-wrap:wrap;">
-        <div class="input-icon-wrap" style="flex:1;min-width:240px;">
+        <div class="input-icon-wrap" style="flex:1;min-width:220px;">
           <span class="input-icon">${icon('search')}</span>
-          <input type="text" class="form-control" id="job-search-input" value="${escapeHtml(f.search)}" placeholder="Search by job title, company, or keyword..." />
+          <input type="text" class="form-control" id="job-search-input" value="${escapeHtml(f.search)}" placeholder="Search by job title, company, or skill..." />
         </div>
         <select class="form-control" id="job-sort-select" style="width:auto;min-width:170px;">
           <option value="newest">Sort: Most Recent</option>
           <option value="deadline">Sort: Earliest Deadline</option>
         </select>
       </div>
+      ${activeChips.length ? `
+        <div class="active-filter-chips">
+          ${activeChips.map(ch => `
+            <button type="button" class="filter-chip-active" data-clear-filter="${ch.key}">
+              ${escapeHtml(ch.label)} <span>×</span>
+            </button>
+          `).join('')}
+        </div>
+      ` : ''}
     </div>
 
     <div class="jobs-layout">
-      <!-- Left Filter Sidebar -->
-      <aside class="card filter-panel">
+      <!-- Left Filter Sidebar (collapsible on <=1024px) -->
+      <aside class="card filter-panel ${UIState.mobileFiltersOpen ? 'mobile-open' : ''}">
         <div class="flex-between mb-md">
           <h3 style="font-size:1rem;">Filters</h3>
           <button type="button" class="text-xs font-medium" style="color:var(--color-primary);" id="clear-filters-link">Clear all</button>
@@ -339,14 +372,65 @@ function renderFindJobsPage(isPublic = false) {
       </aside>
 
       <!-- Job Results -->
-      <section>
+      <section style="min-width:0;">
         ${filtered.length === 0 ? renderEmptyState({
           iconName: 'search',
           title: 'No matching jobs found',
           description: 'Try adjusting your search keywords, location, or skill filters to discover more CADT internships and roles.',
           actionLabel: 'Reset Filters',
           actionAttrs: 'id="empty-reset-filters-btn"'
-        }) : `
+        }) : viewMode === 'table' ? `
+          <div class="card card-compact">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Role & Company</th>
+                    <th>Type</th>
+                    <th>Location</th>
+                    <th>Salary</th>
+                    <th>Skill Match</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${filtered.map(job => {
+                    const c = getCompany(job.companyId);
+                    const m = computeSkillMatch(job);
+                    const tier = m.pct >= 70 ? 'high' : m.pct >= 40 ? 'mid' : 'low';
+                    return `
+                      <tr>
+                        <td>
+                          <div class="items-center" style="gap:10px;">
+                            ${renderCompanyLogo(c, 'sm')}
+                            <div>
+                              <button type="button" class="job-title-link" style="font-size:0.92rem;" data-open-job="${job.id}">${escapeHtml(job.title)}</button>
+                              <div class="text-xs text-muted">${escapeHtml(c.name)}</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td>${jobTypeBadge(job.jobType)}</td>
+                        <td class="text-sm">${escapeHtml(job.location)}</td>
+                        <td class="text-sm font-medium">${job.salary ? escapeHtml(job.salary) : '<span class="text-muted">Not Stated</span>'}</td>
+                        <td>
+                          <button type="button" class="skill-match-pill match-${tier}" data-skill-check="${job.id}">
+                            ${icon('sparkles')} ${m.pct}%
+                          </button>
+                        </td>
+                        <td>
+                          <div class="items-center" style="gap:6px;">
+                            <button type="button" class="btn btn-outline btn-sm" data-open-job="${job.id}">Details</button>
+                            <button type="button" class="btn btn-primary btn-sm" data-apply-job="${job.id}">Apply</button>
+                          </div>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ` : `
           <div class="grid grid-1" style="gap:16px;">
             ${filtered.map(job => renderJobCard(job)).join('')}
           </div>
@@ -391,7 +475,7 @@ function renderJobDetailsPage(isPublic = false) {
       <div class="card">
         <div class="flex-between" style="flex-wrap:wrap;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--color-border);">
           <div class="items-center" style="gap:16px;">
-            <div class="company-logo company-logo-lg" style="background:${company.color}">${escapeHtml(company.initials)}</div>
+            ${renderCompanyLogo(company, 'lg')}
             <div>
               <div class="items-center" style="gap:8px;flex-wrap:wrap;">
                 ${jobTypeBadge(job.jobType)}
@@ -474,12 +558,15 @@ function renderJobDetailsPage(isPublic = false) {
             </div>
           </div>
 
-          <div class="mt-lg">
+          <div class="mt-lg flex" style="flex-direction:column;gap:8px;">
             ${studentApp ? `
               <button type="button" class="btn btn-outline btn-block" data-switch-role="student" data-nav="student-applications">View My Application</button>
             ` : `
               <button type="button" class="btn btn-primary btn-block" data-apply-job="${job.id}">Apply Now</button>
             `}
+            <button type="button" class="btn btn-outline btn-block" data-skill-check="${job.id}">
+              ${icon('sparkles')} Run Skill-Gap Checker (${computeSkillMatch(job).pct}%)
+            </button>
           </div>
         </div>
 
@@ -717,7 +804,7 @@ function renderMyApplicationsPage(activeStatus = 'All') {
                   </td>
                   <td>
                     <div class="items-center" style="gap:8px;">
-                      <div class="company-logo" style="width:30px;height:30px;font-size:0.72rem;background:${company.color}">${escapeHtml(company.initials)}</div>
+                      ${renderCompanyLogo(company, 'xs')}
                       <span>${escapeHtml(company.name)}</span>
                     </div>
                   </td>
@@ -778,7 +865,7 @@ function openApplyModal(jobId) {
     bodyHtml: `
       <div class="card card-compact mb-md" style="background:var(--color-bg);box-shadow:none;">
         <div class="items-center" style="gap:12px;">
-          <div class="company-logo" style="background:${company.color}">${escapeHtml(company.initials)}</div>
+          ${renderCompanyLogo(company, 'md')}
           <div>
             <div class="font-semibold text-sm">${escapeHtml(job.title)}</div>
             <div class="text-xs text-muted">${escapeHtml(company.name)} • ${escapeHtml(job.location)}</div>

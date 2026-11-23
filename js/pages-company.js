@@ -27,7 +27,7 @@ function renderCompanyDashboard() {
     <div class="card mb-lg">
       <div class="flex-between" style="flex-wrap:wrap;gap:16px;">
         <div class="items-center" style="gap:16px;">
-          <div class="company-logo company-logo-lg" style="background:${company.color}">${escapeHtml(company.initials)}</div>
+          ${renderCompanyLogo(company, 'lg')}
           <div>
             <div class="items-center" style="gap:8px;flex-wrap:wrap;">
               <h2 style="font-size:1.25rem;">${escapeHtml(company.name)}</h2>

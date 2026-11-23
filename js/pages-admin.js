@@ -295,7 +295,7 @@ function renderAdminCompaniesSection(q) {
               <tr>
                 <td>
                   <div class="items-center" style="gap:10px;">
-                    <div class="company-logo" style="width:36px;height:36px;font-size:0.8rem;background:${c.color}">${escapeHtml(c.initials)}</div>
+                    ${renderCompanyLogo(c, 'sm')}
                     <div>
                       <div class="font-semibold">${escapeHtml(c.name)}</div>
                       <div class="text-xs text-muted">${escapeHtml(c.size)}</div>

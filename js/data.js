@@ -36,6 +36,7 @@ const DEFAULT_DATA = {
       id: 'comp-1',
       name: 'Wing Bank (Cambodia) Plc',
       initials: 'WB',
+      logo: 'assets/logos/wingbank.png',
       color: '#16A34A',
       industry: 'FinTech & Digital Banking',
       location: 'Phnom Penh',
@@ -49,6 +50,7 @@ const DEFAULT_DATA = {
       id: 'comp-2',
       name: 'Pathmazing Inc.',
       initials: 'PM',
+      logo: 'assets/logos/pathmazing.png',
       color: '#2563EB',
       industry: 'Software & Product Studio',
       location: 'Phnom Penh',
@@ -62,6 +64,7 @@ const DEFAULT_DATA = {
       id: 'comp-3',
       name: 'Smart Axiata',
       initials: 'SA',
+      logo: 'assets/logos/smart.png',
       color: '#10B981',
       industry: 'Telecommunications & Digital Services',
       location: 'Phnom Penh',
@@ -75,6 +78,7 @@ const DEFAULT_DATA = {
       id: 'comp-4',
       name: 'ABA Bank Digital Lab',
       initials: 'AB',
+      logo: 'assets/logos/ababank.png',
       color: '#0284C7',
       industry: 'Banking & FinTech',
       location: 'Phnom Penh',
@@ -88,6 +92,7 @@ const DEFAULT_DATA = {
       id: 'comp-5',
       name: 'BookMeBus',
       initials: 'BM',
+      logo: 'assets/logos/bookmebus.png',
       color: '#EA580C',
       industry: 'Travel Tech & E-Commerce',
       location: 'Phnom Penh (Hybrid)',
@@ -101,6 +106,7 @@ const DEFAULT_DATA = {
       id: 'comp-6',
       name: 'Codingate Technology',
       initials: 'CG',
+      logo: 'assets/logos/codingate.png',
       color: '#7C3AED',
       industry: 'Web & Mobile Solutions',
       location: 'Siem Reap / Remote',
@@ -566,7 +572,15 @@ function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return cloneDefaults();
     const parsed = JSON.parse(raw);
-    return Object.assign(cloneDefaults(), parsed);
+    const merged = Object.assign(cloneDefaults(), parsed);
+    // Ensure real company logos are populated even for older cached localStorage states
+    if (Array.isArray(merged.companies)) {
+      const logoMap = new Map(DEFAULT_DATA.companies.map(c => [c.id, c.logo]));
+      merged.companies.forEach(c => {
+        if (!c.logo && logoMap.has(c.id)) c.logo = logoMap.get(c.id);
+      });
+    }
+    return merged;
   } catch (err) {
     console.warn('Could not load saved state, using defaults.', err);
     return cloneDefaults();

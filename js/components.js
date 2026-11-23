@@ -37,7 +37,17 @@ const ICONS = {
   smartphone: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>`,
   palette: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>`,
   logout: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>`,
-  graduation: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`
+  graduation: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,
+  sun: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`,
+  moon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
+  sparkles: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>`,
+  filter: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>`,
+  grid: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>`,
+  list: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>`,
+  arrowUp: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>`,
+  zap: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+  chevronDown: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`,
+  sliders: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg>`
 };
 
 function icon(name) {
@@ -123,9 +133,66 @@ function renderEmptyState({ iconName = 'search', title, description, actionLabel
   `;
 }
 
+function computeSkillMatch(job, customSkills = null) {
+  const skills = Array.isArray(job.skills) ? job.skills : [];
+  const mandatoryCount = Math.max(1, Math.ceil(skills.length * 0.6));
+  const mandatory = skills.slice(0, mandatoryCount);
+  const preferred = skills.slice(mandatoryCount);
+
+  const student = getStudent(AppState.currentStudentId);
+  const owned = (customSkills || (student ? student.skills : [])).map(s => s.toLowerCase());
+
+  const matchedMandatory = mandatory.filter(s => owned.includes(s.toLowerCase()));
+  const missingMandatory = mandatory.filter(s => !owned.includes(s.toLowerCase()));
+  const matchedPreferred = preferred.filter(s => owned.includes(s.toLowerCase()));
+  const missingPreferred = preferred.filter(s => !owned.includes(s.toLowerCase()));
+
+  const maxPts = mandatory.length * 2 + preferred.length * 1;
+  const earnedPts = matchedMandatory.length * 2 + matchedPreferred.length * 1;
+  const pct = maxPts > 0 ? Math.round((earnedPts / maxPts) * 100) : 0;
+
+  return {
+    pct,
+    earnedPts,
+    maxPts,
+    mandatory,
+    preferred,
+    matchedMandatory,
+    missingMandatory,
+    matchedPreferred,
+    missingPreferred
+  };
+}
+
+function renderCompanyLogo(company, size = 'md') {
+  const safeName = escapeHtml(company.name || 'Company');
+  const safeInitials = escapeHtml(company.initials || 'CO');
+  const bg = company.color || '#2563EB';
+  const sizeClass = size === 'md' ? '' : `company-logo-${size}`;
+
+  if (company.logo) {
+    return `
+      <div class="company-logo company-logo-has-img ${sizeClass}" data-fallback-bg="${bg}">
+        <img
+          src="${escapeHtml(company.logo)}"
+          alt="${safeName} logo"
+          loading="lazy"
+          onerror="this.style.display='none';this.parentElement.style.background=this.parentElement.dataset.fallbackBg;this.nextElementSibling.style.display='inline';"
+        />
+        <span class="company-logo-fallback" style="display:none;">${safeInitials}</span>
+      </div>
+    `;
+  }
+  return `<div class="company-logo ${sizeClass}" style="background:${bg}">${safeInitials}</div>`;
+}
+
 function renderJobCard(job, { showActions = true, compact = false, removeSavedOnly = false } = {}) {
   const company = getCompany(job.companyId);
   const isSaved = AppState.savedJobIds.includes(job.id);
+  const student = getStudent(AppState.currentStudentId);
+  const studentSkillsLower = (student ? student.skills : []).map(s => s.toLowerCase());
+  const match = computeSkillMatch(job);
+  const matchTier = match.pct >= 70 ? 'high' : match.pct >= 40 ? 'mid' : 'low';
   const studentApp = AppState.applications.find(
     a => a.jobId === job.id && a.studentId === AppState.currentStudentId
   );
@@ -134,18 +201,23 @@ function renderJobCard(job, { showActions = true, compact = false, removeSavedOn
     <article class="card card-interactive job-card ${compact ? 'card-compact' : ''}">
       <div class="job-card-header">
         <div class="job-card-company">
-          <div class="company-logo" style="background:${company.color}">${escapeHtml(company.initials)}</div>
+          ${renderCompanyLogo(company, 'md')}
           <div>
             <button type="button" class="job-title-link" data-open-job="${job.id}">
               ${escapeHtml(job.title)}
             </button>
-            <div class="items-center mt-sm" style="margin-top:3px;">
+            <div class="items-center mt-sm" style="margin-top:3px;flex-wrap:wrap;gap:6px;">
               <span class="text-sm font-medium">${escapeHtml(company.name)}</span>
               ${company.verified ? `<span class="badge badge-blue" style="padding:2px 7px;font-size:0.68rem;">Verified</span>` : ''}
             </div>
           </div>
         </div>
-        ${jobTypeBadge(job.jobType)}
+        <div class="items-center" style="gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+          <button type="button" class="skill-match-pill match-${matchTier}" data-skill-check="${job.id}" title="Run interactive Skill-Gap Checker">
+            ${icon('sparkles')} ${match.pct}% Match
+          </button>
+          ${jobTypeBadge(job.jobType)}
+        </div>
       </div>
 
       <div class="job-meta-row">
@@ -156,16 +228,24 @@ function renderJobCard(job, { showActions = true, compact = false, removeSavedOn
 
       ${!compact ? `
         <div class="flex" style="flex-wrap:wrap;gap:6px;">
-          ${job.skills.slice(0, 4).map(s => `<span class="skill-tag">${escapeHtml(s)}</span>`).join('')}
+          ${job.skills.slice(0, 5).map(s => {
+            const hasSkill = studentSkillsLower.includes(s.toLowerCase());
+            return `<span class="skill-tag ${hasSkill ? 'skill-tag-matched' : ''}">${hasSkill ? '✓ ' : ''}${escapeHtml(s)}</span>`;
+          }).join('')}
         </div>
       ` : ''}
 
       ${showActions ? `
         <div class="job-card-footer">
-          <button type="button" class="btn btn-ghost btn-sm" data-open-job="${job.id}">
-            View Details ${icon('arrowRight')}
-          </button>
-          <div class="items-center">
+          <div class="items-center" style="gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-ghost btn-sm" data-open-job="${job.id}">
+              View Details ${icon('arrowRight')}
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" data-skill-check="${job.id}" style="color:var(--color-primary);">
+              ${icon('zap')} Skill Check
+            </button>
+          </div>
+          <div class="items-center" style="gap:8px;flex-wrap:wrap;">
             ${removeSavedOnly ? `
               <button type="button" class="btn btn-danger-outline btn-sm" data-toggle-save="${job.id}">
                 ${icon('trash')} Remove
@@ -188,6 +268,140 @@ function renderJobCard(job, { showActions = true, compact = false, removeSavedOn
       ` : ''}
     </article>
   `;
+}
+
+/* Interactive Skill-Gap Checker Modal (Mandatory = 2 pts, Preferred = 1 pt) */
+function openSkillGapModal(jobId) {
+  const job = getJob(jobId) || AppState.jobs[0];
+  if (!job) return;
+  const company = getCompany(job.companyId);
+  const student = getStudent(AppState.currentStudentId);
+  const selectedSkills = new Set((student ? student.skills : []).map(s => s));
+
+  function renderBody() {
+    const m = computeSkillMatch(job, Array.from(selectedSkills));
+    const tierColor = m.pct >= 70 ? 'var(--color-success)' : m.pct >= 40 ? 'var(--color-primary)' : 'var(--color-warning)';
+    const advice = m.missingMandatory.length === 0
+      ? 'Great news! You meet every Mandatory skill for this role.'
+      : `Priority focus: Learn ${m.missingMandatory.join(', ')} first (Mandatory skills count 2×).`;
+
+    return `
+      <div class="skill-checker-head">
+        <div>
+          <div class="text-xs text-muted">${escapeHtml(company.name)} • ${escapeHtml(job.jobType)}</div>
+          <h3 style="font-size:1.05rem;margin-top:2px;">${escapeHtml(job.title)}</h3>
+        </div>
+        <div class="readiness-score-box" style="border-color:${tierColor};">
+          <div class="readiness-score-val" style="color:${tierColor};">${m.pct}%</div>
+          <div class="text-xs text-muted">${m.earnedPts}/${m.maxPts} pts</div>
+        </div>
+      </div>
+
+      <div class="progress-bar-track mb-md" style="height:10px;">
+        <div class="progress-bar-fill" style="width:${m.pct}%;background:${tierColor};"></div>
+      </div>
+
+      <div class="skill-advice-banner mb-md">
+        ${icon('sparkles')} <span>${escapeHtml(advice)}</span>
+      </div>
+
+      <p class="text-xs text-muted mb-sm" style="margin-bottom:10px;">
+        Toggle the skills you currently have (Mandatory = <strong>2 pts</strong>, Preferred = <strong>1 pt</strong>):
+      </p>
+
+      <div class="mb-md">
+        <div class="text-xs font-semibold mb-sm" style="margin-bottom:8px;color:var(--color-secondary);">
+          Mandatory Skills (Must-Have · 2 pts each)
+        </div>
+        <div class="flex" style="flex-wrap:wrap;gap:8px;">
+          ${m.mandatory.map(s => {
+            const checked = Array.from(selectedSkills).some(x => x.toLowerCase() === s.toLowerCase());
+            return `
+              <button type="button" class="skill-toggle-chip ${checked ? 'checked' : 'missing-mandatory'}" data-sim-skill="${escapeHtml(s)}">
+                <span>${checked ? '✓' : '+'}</span> ${escapeHtml(s)}
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+
+      ${m.preferred.length > 0 ? `
+        <div class="mb-md">
+          <div class="text-xs font-semibold mb-sm" style="margin-bottom:8px;color:var(--color-text-muted);">
+            Preferred Skills (Bonus · 1 pt each)
+          </div>
+          <div class="flex" style="flex-wrap:wrap;gap:8px;">
+            ${m.preferred.map(s => {
+              const checked = Array.from(selectedSkills).some(x => x.toLowerCase() === s.toLowerCase());
+              return `
+                <button type="button" class="skill-toggle-chip ${checked ? 'checked' : ''}" data-sim-skill="${escapeHtml(s)}">
+                  <span>${checked ? '✓' : '+'}</span> ${escapeHtml(s)}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      ` : ''}
+
+      <div class="skill-gap-summary-grid">
+        <div class="skill-gap-box">
+          <div class="text-xs font-semibold" style="color:var(--color-success-text);">Matched (${m.matchedMandatory.length + m.matchedPreferred.length})</div>
+          <div class="text-xs text-muted mt-sm">${[...m.matchedMandatory, ...m.matchedPreferred].join(', ') || 'None selected yet'}</div>
+        </div>
+        <div class="skill-gap-box">
+          <div class="text-xs font-semibold" style="color:var(--color-danger-text);">Missing Mandatory First (${m.missingMandatory.length + m.missingPreferred.length})</div>
+          <div class="text-xs text-muted mt-sm">
+            ${m.missingMandatory.length ? `<strong style="color:var(--color-danger);">Mandatory:</strong> ${m.missingMandatory.map(escapeHtml).join(', ')}` : 'All mandatory skills covered!'}
+            ${m.missingPreferred.length ? `<br/><span>Preferred: ${m.missingPreferred.map(escapeHtml).join(', ')}</span>` : ''}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function refresh() {
+    document.getElementById('modal-body').innerHTML = renderBody();
+    document.querySelectorAll('[data-sim-skill]').forEach(btn => {
+      btn.onclick = () => {
+        const sk = btn.dataset.simSkill;
+        const existing = Array.from(selectedSkills).find(x => x.toLowerCase() === sk.toLowerCase());
+        if (existing) selectedSkills.delete(existing);
+        else selectedSkills.add(sk);
+        refresh();
+      };
+    });
+  }
+
+  openModal({
+    title: 'Interactive Skill-Gap Checker',
+    large: true,
+    bodyHtml: renderBody(),
+    footerHtml: `
+      <button type="button" class="btn btn-outline" id="sync-sim-skills-btn">Save Skills to Profile</button>
+      <button type="button" class="btn btn-primary" data-apply-from-sim="${job.id}">Apply for This Role</button>
+    `
+  });
+  refresh();
+
+  const syncBtn = document.getElementById('sync-sim-skills-btn');
+  if (syncBtn) {
+    syncBtn.onclick = () => {
+      if (student) {
+        student.skills = Array.from(selectedSkills);
+        saveAppState();
+        showToast('Your Student Profile skills have been updated!');
+        closeModal();
+        renderApp();
+      }
+    };
+  }
+  const applyFromSim = document.querySelector('[data-apply-from-sim]');
+  if (applyFromSim) {
+    applyFromSim.onclick = () => {
+      closeModal();
+      openApplyModal(job.id);
+    };
+  }
 }
 
 /* Toast Notification System */
