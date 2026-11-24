@@ -173,6 +173,7 @@ function renderFooter() {
         <div class="flex-between mt-lg" style="flex-wrap:wrap;font-size:0.8rem;color:#94A3B8;">
           <span>© 2026 CareerConnect Cambodia. Designed for All Cambodian University Students.</span>
           <div class="items-center" style="gap:16px;">
+            <button type="button" class="text-xs" style="color:#94A3B8;background:none;border:none;cursor:pointer;text-decoration:underline;" id="footer-toggle-proto-btn">Portals Review Bar</button>
             <button type="button" class="text-xs" style="color:#94A3B8;" data-switch-role="design-system" data-nav="design-system">Design System & Mobile Preview</button>
             <span>Privacy Policy</span>
             <span>Terms of Service</span>
@@ -254,48 +255,48 @@ function renderLandingPage() {
             </div>
           </div>
 
-          <!-- Hero Visual Showcase with Graduation Photo & Floating Glass Cards -->
-          <div class="hero-visual-showcase">
-            <div class="grad-card-frame">
-              <img src="assets/hero-graduation.jpg" alt="University Graduates launching careers" class="grad-photo-img" />
-              <div class="grad-photo-overlay"></div>
-
-              <!-- Floating Glass Badge: Top Right Live Status -->
-              <div class="floating-glass-badge float-top-right">
-                <span class="live-dot-pulse"></span>
-                <span>Live Campus Hiring 2026</span>
+          <!-- Live Matched Opportunities Visual Card -->
+          <div class="hero-visual-card">
+            <div class="flex-between mb-md">
+              <div>
+                <span class="badge badge-blue">Live Campus Hiring</span>
+                <h3 style="margin-top:8px;font-size:1.1rem;">Matched for University Majors</h3>
               </div>
+              <span class="badge badge-green">Updated Today</span>
+            </div>
 
-              <!-- Floating Glass Card: Top Left Student Success -->
-              <div class="floating-glass-card float-top-left">
-                <div class="glass-card-icon">🎓</div>
-                <div>
-                  <div class="glass-card-title">Class of 2026</div>
-                  <div class="glass-card-sub">98% Employed in Tech &amp; CS</div>
-                </div>
+            <div class="flex" style="flex-direction:column;gap:12px;">
+              ${activeJobs.slice(0, 3).map(j => {
+                const c = getCompany(j.companyId);
+                return `
+                  <div class="card card-compact card-interactive" style="cursor:pointer;" data-open-job="${j.id}">
+                    <div class="flex-between">
+                      <div class="items-center" style="gap:12px;">
+                        ${renderCompanyLogo(c, 'md')}
+                        <div>
+                          <div class="font-semibold text-sm" style="color:var(--color-secondary);">${escapeHtml(j.title)}</div>
+                          <div class="text-xs text-muted">${escapeHtml(c.name)} • ${escapeHtml(j.location)}</div>
+                        </div>
+                      </div>
+                      ${jobTypeBadge(j.jobType)}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="hero-stat-row">
+              <div>
+                <div class="hero-stat-val">${activeJobs.length}+</div>
+                <div class="hero-stat-label">Active Openings</div>
               </div>
-
-              <!-- Floating Glass Card: Bottom Right Partner Hiring -->
-              <div class="floating-glass-card float-bottom-right">
-                <div class="glass-partner-header">
-                  <span class="glass-card-title">Top Hiring Partners</span>
-                  <span class="badge badge-green" style="font-size:0.68rem;padding:2px 6px;">Active</span>
-                </div>
-                <div class="glass-partner-logos">
-                  <img src="assets/logos/wingbank.png" alt="Wing Bank" title="Wing Bank" />
-                  <img src="assets/logos/ababank.png" alt="ABA Bank" title="ABA Bank" />
-                  <img src="assets/logos/smart.png" alt="Smart Axiata" title="Smart Axiata" />
-                  <img src="assets/logos/pathmazing.png" alt="Pathmazing" title="Pathmazing" />
-                </div>
-                <div class="glass-card-sub" style="margin-top:6px;">
-                  <strong>${activeJobs.length}+</strong> Openings for University Interns
-                </div>
+              <div>
+                <div class="hero-stat-val">${AppState.companies.filter(c => c.verified).length}+</div>
+                <div class="hero-stat-label">Verified Employers</div>
               </div>
-
-              <!-- Floating Glass Badge: Bottom Left Skill Gap Match -->
-              <div class="floating-glass-badge float-bottom-left" data-skill-check="${activeJobs[0] ? activeJobs[0].id : ''}" style="cursor:pointer;" title="Click to test Skill-Gap Checker">
-                <span class="sparkle-icon">${icon('sparkles')}</span>
-                <span>Smart Skill Match: <strong>94% Avg</strong></span>
+              <div>
+                <div class="hero-stat-val">94%</div>
+                <div class="hero-stat-label">Skill Match Rate</div>
               </div>
             </div>
           </div>

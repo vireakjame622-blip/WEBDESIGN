@@ -138,6 +138,14 @@ img {
 /* ==========================================================================
    Prototype / Figma Reviewer Utility Bar (Top Bar)
    ========================================================================== */
+.no-devbar {
+  --devbar-height: 0px !important;
+}
+
+.no-devbar .prototype-bar {
+  display: none !important;
+}
+
 .prototype-bar {
   background: var(--color-secondary);
   color: #E2E8F0;

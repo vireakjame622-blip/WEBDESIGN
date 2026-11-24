@@ -15,8 +15,20 @@ const UIState = {
   openDropdown: null,       // 'portals' | 'tools' | 'nav-explore' | null
   mobileNavOpen: false,
   mobileAccordions: { explore: true, portals: false },
-  theme: localStorage.getItem('careerconnect_theme') || 'light'
+  theme: localStorage.getItem('careerconnect_theme') || 'light',
+  showPrototypeBar: localStorage.getItem('careerconnect_show_proto') === 'true' ? true : false
 };
+
+function applyDevbarState() {
+  if (UIState.showPrototypeBar) {
+    document.documentElement.classList.remove('no-devbar');
+    document.documentElement.style.setProperty('--devbar-height', '40px');
+  } else {
+    document.documentElement.classList.add('no-devbar');
+    document.documentElement.style.setProperty('--devbar-height', '0px');
+  }
+  localStorage.setItem('careerconnect_show_proto', UIState.showPrototypeBar ? 'true' : 'false');
+}
 
 function applyTheme() {
   document.documentElement.dataset.theme = UIState.theme;
@@ -54,6 +66,9 @@ function switchRole(role, defaultRoute) {
 }
 
 function renderPrototypeBar() {
+  if (!UIState.showPrototypeBar) {
+    return '';
+  }
   const r = AppState.role;
   const roleNames = {
     guest: 'Landing / Public',
@@ -132,6 +147,11 @@ function renderPrototypeBar() {
 
         <button type="button" class="proto-action-btn hide-xs" id="reset-demo-btn">
           Reset Demo
+        </button>
+
+        <button type="button" class="proto-action-btn" id="hide-proto-bar-btn" title="Hide top review bar">
+          ${icon('x')}
+          <span class="hide-xs">Hide Bar</span>
         </button>
 
         <!-- Tools dropdown for Mobile / Compact views -->
@@ -313,6 +333,7 @@ function renderPortalShell(contentHtml) {
 
 function renderApp() {
   applyTheme();
+  applyDevbarState();
   const root = document.getElementById('app-root');
   const route = AppState.currentRoute;
   const role = AppState.role;
@@ -430,6 +451,26 @@ function attachDynamicHandlers() {
   if (resetBtn) resetBtn.onclick = handleResetDemo;
   const resetBtnMobile = document.getElementById('reset-demo-btn-mobile');
   if (resetBtnMobile) resetBtnMobile.onclick = handleResetDemo;
+
+  // Toggle/Hide prototype review bar
+  const hideProtoBtn = document.getElementById('hide-proto-bar-btn');
+  if (hideProtoBtn) {
+    hideProtoBtn.onclick = () => {
+      UIState.showPrototypeBar = false;
+      applyDevbarState();
+      renderApp();
+      showToast('Top review bar hidden.', 'info');
+    };
+  }
+  const footerToggleBtn = document.getElementById('footer-toggle-proto-btn');
+  if (footerToggleBtn) {
+    footerToggleBtn.onclick = () => {
+      UIState.showPrototypeBar = !UIState.showPrototypeBar;
+      applyDevbarState();
+      renderApp();
+      showToast(UIState.showPrototypeBar ? 'Top review bar shown.' : 'Top review bar hidden.', 'info');
+    };
+  }
 
   // Hero search form
   const heroForm = document.getElementById('hero-search-form');
