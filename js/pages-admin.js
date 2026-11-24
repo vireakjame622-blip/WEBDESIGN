@@ -22,7 +22,7 @@ function renderAdminDashboard(activeSection = 'overview', searchQuery = '') {
     <div class="flex-between mb-lg" style="flex-wrap:wrap;">
       <div>
         <h1 style="font-size:1.65rem;">Admin Dashboard</h1>
-        <p class="text-muted text-sm">Monitor platform activity, verify employers, and manage CADT & university users.</p>
+        <p class="text-muted text-sm">Monitor platform activity, verify employers, and manage student & university users.</p>
       </div>
       <div class="items-center" style="gap:8px;">
         <span class="badge badge-blue">${icon('shield')} System Administrator</span>
@@ -132,7 +132,7 @@ function renderAdminOverviewSection() {
         <div class="flex-between mb-md">
           <div>
             <h3 style="font-size:1.08rem;">Job Distribution by Category</h3>
-            <p class="text-xs text-muted">Active demand across CADT tech tracks</p>
+            <p class="text-xs text-muted">Active demand across university tech tracks</p>
           </div>
           <button type="button" class="btn btn-outline btn-sm" data-admin-tab="categories">Manage Categories</button>
         </div>

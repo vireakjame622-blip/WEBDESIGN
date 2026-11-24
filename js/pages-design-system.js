@@ -65,7 +65,7 @@ function renderDesignSystemPage(mobileTab = 'm-dashboard') {
             </div>
             <div>
               <span class="text-xs text-muted">Body • Inter Regular 15px / 1.6</span>
-              <p class="text-sm text-muted">Clean, legible hierarchy optimized for CADT university students scanning job requirements on desktop and mobile.</p>
+              <p class="text-sm text-muted">Clean, legible hierarchy optimized for university students scanning job requirements on desktop and mobile.</p>
             </div>
           </div>
         </div>
@@ -118,7 +118,7 @@ function renderDesignSystemPage(mobileTab = 'm-dashboard') {
 
             ${mobileTab === 'm-dashboard' ? `
               <div class="card card-compact mb-md" style="background:linear-gradient(135deg,#2563EB,#14213D);color:#FFFFFF;">
-                <div class="text-xs" style="opacity:0.85;">CADT Student Portal</div>
+                <div class="text-xs" style="opacity:0.85;">Student Portal</div>
                 <div class="font-semibold" style="font-size:1.05rem;margin-top:2px;">Hi, ${escapeHtml(student.fullName.split(' ')[0])}!</div>
                 <div class="text-xs mt-sm" style="opacity:0.9;">${AppState.applications.filter(a => a.studentId === student.id).length} Applications • ${AppState.savedJobIds.length} Saved Jobs</div>
               </div>

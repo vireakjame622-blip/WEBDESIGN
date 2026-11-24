@@ -15,7 +15,7 @@ function renderCompanyDashboard() {
     <div class="flex-between mb-lg" style="flex-wrap:wrap;">
       <div>
         <h1 style="font-size:1.65rem;">Company Dashboard</h1>
-        <p class="text-muted text-sm">Manage your open positions and review CADT & university applicants.</p>
+        <p class="text-muted text-sm">Manage your open positions and review student applicants.</p>
       </div>
       <div class="items-center" style="gap:10px;">
         <button type="button" class="btn btn-outline btn-sm" data-nav="company-applicants">${icon('users')} Manage Applicants</button>
@@ -116,7 +116,7 @@ function renderCompanyDashboard() {
         ${myJobs.length === 0 ? renderEmptyState({
           iconName: 'briefcase',
           title: 'No jobs posted yet',
-          description: 'Create your first internship or graduate role to reach CADT students.',
+          description: 'Create your first internship or graduate role to reach university students.',
           actionLabel: 'Post a Job',
           actionAttrs: 'data-nav="company-post-job"'
         }) : `
@@ -155,7 +155,7 @@ function renderPostJobPage() {
     <div class="flex-between mb-lg" style="flex-wrap:wrap;">
       <div>
         <h1 style="font-size:1.65rem;">Post a New Job or Internship</h1>
-        <p class="text-muted text-sm">Publish clear requirements so qualified CADT & university students can apply.</p>
+        <p class="text-muted text-sm">Publish clear requirements so qualified university students can apply.</p>
       </div>
       <button type="button" class="btn btn-outline btn-sm" data-nav="company-dashboard">${icon('arrowLeft')} Back to Dashboard</button>
     </div>
@@ -220,7 +220,7 @@ function renderPostJobPage() {
 
       <div class="form-group">
         <label class="form-label">Qualifications (one per line) <span class="req">*</span></label>
-        <textarea class="form-control" id="pj-qualifications" placeholder="Currently pursuing B.Sc. in Computer Science at CADT&#10;Familiarity with REST APIs and Git" required></textarea>
+        <textarea class="form-control" id="pj-qualifications" placeholder="Currently pursuing B.Sc. in Computer Science or related degree&#10;Familiarity with REST APIs and Git" required></textarea>
       </div>
 
       <div class="flex-between mt-md" style="padding-top:16px;border-top:1px solid var(--color-border);flex-wrap:wrap;">
@@ -304,7 +304,7 @@ function renderManageApplicantsPage(jobFilter = 'All', statusFilter = 'All') {
                       <div class="user-avatar" style="width:36px;height:36px;font-size:0.78rem;">${escapeHtml(stu.initials)}</div>
                       <div>
                         <div class="font-semibold">${escapeHtml(stu.fullName)}</div>
-                        <div class="text-xs text-muted">${escapeHtml(stu.major)} • ${escapeHtml(stu.university.includes('CADT') ? 'CADT' : stu.university)}</div>
+                        <div class="text-xs text-muted">${escapeHtml(stu.major)} • ${escapeHtml(stu.university)}</div>
                       </div>
                     </div>
                   </td>

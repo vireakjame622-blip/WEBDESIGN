@@ -28,7 +28,7 @@ function renderPublicNavbar(activeRoute) {
               <div class="dropdown-group-label">Opportunities &amp; Tools</div>
               <button type="button" class="dropdown-child-item ${activeRoute === 'public-jobs' ? 'active' : ''}" data-nav="public-jobs">
                 <span class="child-icon">${icon('search')}</span>
-                <span class="child-text"><strong>Find Jobs &amp; Internships</strong><small>Filter CADT roles across Cambodia</small></span>
+                <span class="child-text"><strong>Find Jobs &amp; Internships</strong><small>Filter student roles across Cambodia</small></span>
               </button>
               <button type="button" class="dropdown-child-item ${activeRoute === 'companies' ? 'active' : ''}" data-nav="companies">
                 <span class="child-icon">${icon('building')}</span>
@@ -130,13 +130,13 @@ function renderFooter() {
               <span>Career<em style="color:#60A5FA;">Connect</em></span>
             </div>
             <p class="text-sm" style="color:#94A3B8;max-width:300px;">
-              Connecting CADT and Cambodian university students with verified tech internships, graduate roles, and career-launching employers.
+              Connecting university students across Cambodia with verified tech internships, graduate roles, and career-launching employers.
             </p>
             <div class="social-pills">
               <a href="#linkedin" class="social-pill" onclick="event.preventDefault();showToast('LinkedIn profile: CareerConnect Cambodia','info')" aria-label="LinkedIn">in</a>
               <a href="#facebook" class="social-pill" onclick="event.preventDefault();showToast('Facebook page: @CareerConnectKH','info')" aria-label="Facebook">f</a>
-              <a href="#telegram" class="social-pill" onclick="event.preventDefault();showToast('Telegram Channel: t.me/careerconnect_cadt','info')" aria-label="Telegram">tg</a>
-              <a href="#github" class="social-pill" onclick="event.preventDefault();showToast('GitHub: github.com/cadt-careerconnect','info')" aria-label="GitHub">gh</a>
+              <a href="#telegram" class="social-pill" onclick="event.preventDefault();showToast('Telegram Channel: t.me/careerconnect_kh','info')" aria-label="Telegram">tg</a>
+              <a href="#github" class="social-pill" onclick="event.preventDefault();showToast('GitHub: github.com/careerconnect-kh','info')" aria-label="GitHub">gh</a>
             </div>
           </div>
 
@@ -163,15 +163,15 @@ function renderFooter() {
           <div>
             <h4 class="footer-heading">Contact Us</h4>
             <ul class="footer-links">
-              <li style="color:#94A3B8;font-size:0.86rem;">Bridge 2, National Road 6A, Prek Leap, Chroy Changvar, Phnom Penh (CADT Campus)</li>
-              <li><a href="mailto:careers@cadt.edu.kh">careers@cadt.edu.kh</a></li>
+              <li style="color:#94A3B8;font-size:0.86rem;">Bridge 2, National Road 6A, Prek Leap, Chroy Changvar, Phnom Penh</li>
+              <li><a href="mailto:contact@careerconnect.kh">contact@careerconnect.kh</a></li>
               <li style="color:#94A3B8;font-size:0.86rem;">+855 23 990 123</li>
             </ul>
           </div>
         </div>
 
         <div class="flex-between mt-lg" style="flex-wrap:wrap;font-size:0.8rem;color:#94A3B8;">
-          <span>© 2026 CareerConnect Cambodia. Designed for CADT University Project.</span>
+          <span>© 2026 CareerConnect Cambodia. Designed for All Cambodian University Students.</span>
           <div class="items-center" style="gap:16px;">
             <button type="button" class="text-xs" style="color:#94A3B8;" data-switch-role="design-system" data-nav="design-system">Design System & Mobile Preview</button>
             <span>Privacy Policy</span>
@@ -197,13 +197,13 @@ function renderLandingPage() {
           <div class="hero-content">
             <div class="hero-eyebrow">
               <span class="eyebrow-dot"></span>
-              <span>${icon('graduation')} CADT &amp; Cambodian University Tech Hub</span>
+              <span>${icon('graduation')} Cambodian University Student Tech Hub</span>
             </div>
             <h1 class="hero-title">
               Launch Your Future in <span class="gradient-text">Cambodia's Tech Ecosystem</span>
             </h1>
             <p class="hero-desc">
-              Connect directly with Cambodia's leading tech employers, fintech pioneers, and innovative startups. Tailored for CADT &amp; university students to discover verified internships, graduate roles, and fast-track career opportunities.
+              Connect directly with Cambodia's leading tech employers, fintech pioneers, and innovative startups. Tailored for all university students across Cambodia to discover verified internships, graduate roles, and fast-track career opportunities.
             </p>
 
             <form class="hero-search-box" id="hero-search-form">
@@ -228,7 +228,7 @@ function renderLandingPage() {
             </form>
 
             <div class="hero-popular-searches">
-              <span class="popular-label">Popular for CADT:</span>
+              <span class="popular-label">Popular for Students:</span>
               <button type="button" class="quick-chip" data-quick-search="Frontend">Frontend Intern</button>
               <button type="button" class="quick-chip" data-quick-search="UI/UX">UI/UX Design</button>
               <button type="button" class="quick-chip" data-quick-search="Python">Data Science</button>
@@ -239,7 +239,7 @@ function renderLandingPage() {
             <div class="hero-trust-badges">
               <div class="trust-badge-item">
                 <span class="trust-badge-num">450+</span>
-                <span class="trust-badge-lbl">CADT Students Placed</span>
+                <span class="trust-badge-lbl">University Students Placed</span>
               </div>
               <div class="trust-badge-divider"></div>
               <div class="trust-badge-item">
@@ -257,7 +257,7 @@ function renderLandingPage() {
           <!-- Hero Visual Showcase with Graduation Photo & Floating Glass Cards -->
           <div class="hero-visual-showcase">
             <div class="grad-card-frame">
-              <img src="assets/hero-graduation.jpg" alt="CADT Graduates launching careers" class="grad-photo-img" />
+              <img src="assets/hero-graduation.jpg" alt="University Graduates launching careers" class="grad-photo-img" />
               <div class="grad-photo-overlay"></div>
 
               <!-- Floating Glass Badge: Top Right Live Status -->
@@ -266,11 +266,11 @@ function renderLandingPage() {
                 <span>Live Campus Hiring 2026</span>
               </div>
 
-              <!-- Floating Glass Card: Top Left CADT Success -->
+              <!-- Floating Glass Card: Top Left Student Success -->
               <div class="floating-glass-card float-top-left">
                 <div class="glass-card-icon">🎓</div>
                 <div>
-                  <div class="glass-card-title">CADT Class of 2026</div>
+                  <div class="glass-card-title">Class of 2026</div>
                   <div class="glass-card-sub">98% Employed in Tech &amp; CS</div>
                 </div>
               </div>
@@ -288,7 +288,7 @@ function renderLandingPage() {
                   <img src="assets/logos/pathmazing.png" alt="Pathmazing" title="Pathmazing" />
                 </div>
                 <div class="glass-card-sub" style="margin-top:6px;">
-                  <strong>${activeJobs.length}+</strong> Openings for CADT Interns
+                  <strong>${activeJobs.length}+</strong> Openings for University Interns
                 </div>
               </div>
 
@@ -306,7 +306,7 @@ function renderLandingPage() {
       <section class="partner-strip">
         <div class="container">
           <div class="partner-strip-inner">
-            <span class="partner-strip-label">Hiring CADT Talent:</span>
+            <span class="partner-strip-label">Hiring Student Talent:</span>
             <div class="partner-pills">
               ${AppState.companies.filter(c => c.verified).map(c => `
                 <button type="button" class="partner-pill" data-quick-search="${escapeHtml(c.name.split(' ')[0])}" title="Browse openings at ${escapeHtml(c.name)}">
@@ -325,7 +325,7 @@ function renderLandingPage() {
           <div class="section-header">
             <div>
               <h2 class="section-title">Popular Job Categories</h2>
-              <p class="section-subtitle">Explore roles aligned with CADT faculties and Cambodia’s fast-growing digital economy.</p>
+              <p class="section-subtitle">Explore roles aligned with university faculties and Cambodia’s fast-growing digital economy.</p>
             </div>
             <button type="button" class="btn btn-outline" data-nav="public-jobs">View All Jobs ${icon('arrowRight')}</button>
           </div>
@@ -376,7 +376,7 @@ function renderLandingPage() {
             <div class="card">
               <div class="step-number">1</div>
               <h3 style="font-size:1.1rem;margin-bottom:8px;">Create Your Student Profile</h3>
-              <p class="text-sm text-muted">Add your CADT major, technical skills, academic projects, and upload your CV in under 3 minutes.</p>
+              <p class="text-sm text-muted">Add your university major, technical skills, academic projects, and upload your CV in under 3 minutes.</p>
             </div>
             <div class="card">
               <div class="step-number">2</div>
@@ -423,7 +423,7 @@ function renderLandingPage() {
               </div>
               <div class="benefit-item">
                 <h4 style="color:#FFFFFF;font-size:0.98rem;margin-bottom:6px;">Skill & Project Highlighting</h4>
-                <p class="text-xs" style="color:#CBD5E1;">Showcase GitHub repos and CADT capstone projects directly to recruiters.</p>
+                <p class="text-xs" style="color:#CBD5E1;">Showcase GitHub repos and academic capstone projects directly to recruiters.</p>
               </div>
             </div>
           </div>
@@ -484,7 +484,7 @@ function renderAboutPage() {
       <div class="container" style="max-width:960px;">
         <div class="card" style="padding:36px;">
           <span class="badge badge-blue">About CareerConnect</span>
-          <h1 style="font-size:2rem;margin-top:12px;">Empowering CADT & University Students in Cambodia</h1>
+          <h1 style="font-size:2rem;margin-top:12px;">Empowering All University Students in Cambodia</h1>
           <p class="text-muted mt-md" style="font-size:1rem;">
             CareerConnect is a modern student job and internship platform designed to bridge the gap between university classrooms and Cambodia’s digital industry.
           </p>
@@ -496,7 +496,7 @@ function renderAboutPage() {
             </div>
             <div class="card card-compact" style="background:var(--color-bg);">
               <h3 style="font-size:1rem;">For Companies</h3>
-              <p class="text-sm text-muted mt-sm">Publish tailored internship and junior listings, preview student CVs, and shortlist CADT talent in one clean dashboard.</p>
+              <p class="text-sm text-muted mt-sm">Publish tailored internship and junior listings, preview student CVs, and shortlist top student talent in one clean dashboard.</p>
             </div>
             <div class="card card-compact" style="background:var(--color-bg);">
               <h3 style="font-size:1rem;">For University Admins</h3>
@@ -534,7 +534,7 @@ function openAuthModal(mode = 'login') {
         <div class="form-group">
           <label class="form-label">Select Account Role</label>
           <select class="form-control" id="auth-role">
-            <option value="student">Student (CADT / University)</option>
+            <option value="student">Student (University / College)</option>
             <option value="company">Company / Employer</option>
             ${isLogin ? '<option value="admin">Platform Admin</option>' : ''}
           </select>
@@ -547,7 +547,7 @@ function openAuthModal(mode = 'login') {
         ` : ''}
         <div class="form-group">
           <label class="form-label">Email Address <span class="req">*</span></label>
-          <input type="email" class="form-control" id="auth-email" value="${isLogin ? 'sokha.chan@student.cadt.edu.kh' : ''}" placeholder="name@cadt.edu.kh" required />
+          <input type="email" class="form-control" id="auth-email" value="${isLogin ? 'sokha.chan@student.edu.kh' : ''}" placeholder="name@university.edu.kh" required />
         </div>
         <div class="form-group">
           <label class="form-label">Password <span class="req">*</span></label>
@@ -566,7 +566,7 @@ function openAuthModal(mode = 'login') {
     closeModal();
     if (role === 'student') {
       switchRole('student', 'student-dashboard');
-      showToast(isLogin ? 'Signed in as Sokha Chan (CADT Student)' : 'Student account created! Welcome to CareerConnect.');
+      showToast(isLogin ? 'Signed in as Sokha Chan (University Student)' : 'Student account created! Welcome to CareerConnect.');
     } else if (role === 'company') {
       switchRole('company', 'company-dashboard');
       showToast(isLogin ? 'Signed in as Wing Bank (Company Portal)' : 'Company account registered!');

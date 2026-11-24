@@ -56,13 +56,13 @@ function switchRole(role, defaultRoute) {
 function renderPrototypeBar() {
   const r = AppState.role;
   const roleNames = {
-    guest: 'Public',
-    student: 'Student',
-    company: 'Company',
-    admin: 'Admin',
+    guest: 'Landing / Public',
+    student: 'Student Portal',
+    company: 'Company Portal',
+    admin: 'Admin Dashboard',
     'design-system': 'Design System'
   };
-  const activeLabel = roleNames[r] || 'Public';
+  const activeLabel = roleNames[r] || 'Landing / Public';
   const portalsOpen = UIState.openDropdown === 'portals';
   const toolsOpen = UIState.openDropdown === 'tools';
   const firstJobId = AppState.jobs[0] ? AppState.jobs[0].id : '';
@@ -70,35 +70,14 @@ function renderPrototypeBar() {
   return `
     <div class="prototype-bar" id="prototype-bar">
       <div class="prototype-bar-left">
-        <div class="proto-brand-pill">
-          <span class="proto-brand-dot"></span>
-          <span class="proto-brand-text">CAREERCONNECT</span>
-        </div>
+        <span class="prototype-badge">CAREERCONNECT</span>
 
-        <!-- Unified Parent Container for Portals (Desktop Segmented Control) -->
-        <div class="proto-parent-capsule prototype-roles-desktop" role="region" aria-label="Portal Navigator">
-          <span class="proto-parent-prefix">
-            ${icon('layers')}
-            <span>Portals:</span>
-          </span>
-          <div class="proto-segmented-tabs" role="tablist">
-            <button type="button" class="proto-segment ${r === 'guest' ? 'active' : ''}" data-switch-role="guest" data-nav="landing">
-              <span class="seg-icon">${icon('home')}</span>
-              <span>Landing</span>
-            </button>
-            <button type="button" class="proto-segment ${r === 'student' ? 'active' : ''}" data-switch-role="student" data-nav="student-dashboard">
-              <span class="seg-icon">${icon('graduation')}</span>
-              <span>Student</span>
-            </button>
-            <button type="button" class="proto-segment ${r === 'company' ? 'active' : ''}" data-switch-role="company" data-nav="company-dashboard">
-              <span class="seg-icon">${icon('building')}</span>
-              <span>Company</span>
-            </button>
-            <button type="button" class="proto-segment ${r === 'admin' ? 'active' : ''}" data-switch-role="admin" data-nav="admin-dashboard">
-              <span class="seg-icon">${icon('shield')}</span>
-              <span>Admin</span>
-            </button>
-          </div>
+        <!-- Desktop Direct Portal Switcher -->
+        <div class="prototype-roles prototype-roles-desktop" role="navigation" aria-label="Portals">
+          <button type="button" class="role-switch-btn ${r === 'guest' ? 'active' : ''}" data-switch-role="guest" data-nav="landing">Landing / Public</button>
+          <button type="button" class="role-switch-btn ${r === 'student' ? 'active' : ''}" data-switch-role="student" data-nav="student-dashboard">Student Portal</button>
+          <button type="button" class="role-switch-btn ${r === 'company' ? 'active' : ''}" data-switch-role="company" data-nav="company-dashboard">Company Portal</button>
+          <button type="button" class="role-switch-btn ${r === 'admin' ? 'active' : ''}" data-switch-role="admin" data-nav="admin-dashboard">Admin Dashboard</button>
         </div>
 
         <!-- Phone / Tablet Parent -> Child Portal Switcher -->
@@ -146,8 +125,17 @@ function renderPrototypeBar() {
           <span class="hide-xs">${UIState.theme === 'dark' ? 'Light' : 'Dark'}</span>
         </button>
 
-        <!-- Parent -> Child Tools Menu -->
-        <div class="top-dropdown ${toolsOpen ? 'open' : ''}">
+        <button type="button" class="proto-action-btn hide-xs" data-switch-role="design-system" data-nav="design-system">
+          ${icon('palette')}
+          <span>Design System &amp; Mobile</span>
+        </button>
+
+        <button type="button" class="proto-action-btn hide-xs" id="reset-demo-btn">
+          Reset Demo
+        </button>
+
+        <!-- Tools dropdown for Mobile / Compact views -->
+        <div class="top-dropdown ${toolsOpen ? 'open' : ''} hide-desktop">
           <button type="button" class="proto-action-btn proto-parent-tools" data-toggle-dropdown="tools" aria-expanded="${toolsOpen}">
             ${icon('sliders')}
             <span>Tools</span>
@@ -168,9 +156,9 @@ function renderPrototypeBar() {
               <span class="child-text"><strong>Switch to ${UIState.theme === 'dark' ? 'Light' : 'Dark'} Mode</strong><small>Toggle interface theme</small></span>
             </button>
             <div class="dropdown-divider"></div>
-            <button type="button" class="dropdown-child-item dropdown-child-danger" id="reset-demo-btn">
+            <button type="button" class="dropdown-child-item dropdown-child-danger" id="reset-demo-btn-mobile">
               <span class="child-icon">${icon('trash')}</span>
-              <span class="child-text"><strong>Reset Demo Data</strong><small>Restore initial CADT sample data</small></span>
+              <span class="child-text"><strong>Reset Demo Data</strong><small>Restore initial sample data</small></span>
             </button>
           </div>
         </div>
@@ -205,7 +193,7 @@ function renderPortalShell(contentHtml) {
         <div class="user-avatar" style="width:36px;height:36px;font-size:0.8rem;">${escapeHtml(student.initials)}</div>
         <div class="text-xs">
           <div class="font-semibold" style="color:var(--color-secondary);">${escapeHtml(student.fullName)}</div>
-          <div class="text-muted">CADT Student</div>
+          <div class="text-muted">University Student</div>
         </div>
       </div>
     `;
@@ -241,7 +229,7 @@ function renderPortalShell(contentHtml) {
         <div class="user-avatar" style="width:36px;height:36px;font-size:0.8rem;background:var(--color-secondary);">AD</div>
         <div class="text-xs">
           <div class="font-semibold" style="color:var(--color-secondary);">Admin Console</div>
-          <div class="text-muted">CADT Career Center</div>
+          <div class="text-muted">University Career Center</div>
         </div>
       </div>
     `;
@@ -421,26 +409,27 @@ function attachDynamicHandlers() {
   if (signupBtn) signupBtn.onclick = () => openAuthModal('signup');
 
   // Reset demo data
+  const handleResetDemo = () => {
+    showConfirmDialog({
+      title: 'Reset Demo Data',
+      message: 'Restore all sample jobs, applications, saved jobs, and university student profiles to their defaults?',
+      confirmLabel: 'Reset Data',
+      onConfirm: () => {
+        resetAppState();
+        UIState.appStatusTab = 'All';
+        UIState.applicantJobFilter = 'All';
+        UIState.applicantStatusFilter = 'All';
+        UIState.adminTab = 'overview';
+        UIState.adminSearch = '';
+        showToast('Demo data restored to defaults.', 'info');
+        renderApp();
+      }
+    });
+  };
   const resetBtn = document.getElementById('reset-demo-btn');
-  if (resetBtn) {
-    resetBtn.onclick = () => {
-      showConfirmDialog({
-        title: 'Reset Demo Data',
-        message: 'Restore all sample jobs, applications, saved jobs, and CADT student profiles to their defaults?',
-        confirmLabel: 'Reset Data',
-        onConfirm: () => {
-          resetAppState();
-          UIState.appStatusTab = 'All';
-          UIState.applicantJobFilter = 'All';
-          UIState.applicantStatusFilter = 'All';
-          UIState.adminTab = 'overview';
-          UIState.adminSearch = '';
-          showToast('Demo data restored to defaults.', 'info');
-          renderApp();
-        }
-      });
-    };
-  }
+  if (resetBtn) resetBtn.onclick = handleResetDemo;
+  const resetBtnMobile = document.getElementById('reset-demo-btn-mobile');
+  if (resetBtnMobile) resetBtnMobile.onclick = handleResetDemo;
 
   // Hero search form
   const heroForm = document.getElementById('hero-search-form');
@@ -643,7 +632,7 @@ function attachDynamicHandlers() {
             </div>
             <div class="form-group">
               <label class="form-label">Organization / Company</label>
-              <input type="text" class="form-control" id="ex-org" placeholder="e.g. CADT Innovation Center" required />
+              <input type="text" class="form-control" id="ex-org" placeholder="e.g. University Tech Lab / Startup" required />
             </div>
             <div class="form-group">
               <label class="form-label">Period</label>
@@ -707,7 +696,7 @@ function attachDynamicHandlers() {
         stu.projects.unshift({
           name: document.getElementById('pr-name').value.trim(),
           tech: document.getElementById('pr-tech').value.trim(),
-          link: document.getElementById('pr-link').value.trim() || 'github.com/cadt-student',
+          link: document.getElementById('pr-link').value.trim() || 'github.com/student-dev',
           summary: document.getElementById('pr-summary').value.trim()
         });
         saveAppState();

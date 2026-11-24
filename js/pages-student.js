@@ -65,7 +65,7 @@ function renderStudentDashboard() {
     <div class="flex-between mb-lg" style="flex-wrap:wrap;">
       <div>
         <h1 style="font-size:1.65rem;">Welcome back, ${escapeHtml(student.fullName.split(' ')[0])}! 👋</h1>
-        <p class="text-muted text-sm">Here’s your personalized CADT career snapshot and latest matched opportunities.</p>
+        <p class="text-muted text-sm">Here’s your personalized career snapshot and latest matched opportunities.</p>
       </div>
       <div class="items-center" style="gap:10px;">
         <button type="button" class="btn btn-outline btn-sm" data-nav="student-profile">${icon('edit')} Edit Profile</button>
@@ -188,7 +188,7 @@ function renderStudentDashboard() {
       <div class="flex-between mb-md">
         <div>
           <h2 style="font-size:1.25rem;">Recommended For Your Skills</h2>
-          <p class="text-xs text-muted">Matched to your CADT Computer Science profile & React/Node.js skills</p>
+          <p class="text-xs text-muted">Matched to your Computer Science profile & React/Node.js skills</p>
         </div>
         <button type="button" class="btn btn-outline btn-sm" data-nav="student-jobs">See All Matches</button>
       </div>
@@ -376,7 +376,7 @@ function renderFindJobsPage(isPublic = false) {
         ${filtered.length === 0 ? renderEmptyState({
           iconName: 'search',
           title: 'No matching jobs found',
-          description: 'Try adjusting your search keywords, location, or skill filters to discover more CADT internships and roles.',
+          description: 'Try adjusting your search keywords, location, or skill filters to discover more student internships and roles.',
           actionLabel: 'Reset Filters',
           actionAttrs: 'id="empty-reset-filters-btn"'
         }) : viewMode === 'table' ? `
@@ -727,7 +727,7 @@ function renderStudentProfilePage() {
         <button type="button" class="btn btn-outline btn-sm" id="add-project-btn">${icon('plus')} Add Project</button>
       </div>
       ${student.projects.length === 0 ? `
-        <p class="text-sm text-muted">Showcase your CADT coursework, hackathons, or GitHub projects here.</p>
+        <p class="text-sm text-muted">Showcase your university coursework, hackathons, or GitHub projects here.</p>
       ` : `
         <div class="grid grid-2">
           ${student.projects.map(p => `
@@ -774,7 +774,7 @@ function renderMyApplicationsPage(activeStatus = 'All') {
       iconName: 'fileText',
       title: activeStatus === 'All' ? 'No applications submitted yet' : `No "${activeStatus}" applications`,
       description: activeStatus === 'All'
-        ? 'Start applying to internships and graduate roles matched to your CADT skills.'
+        ? 'Start applying to internships and graduate roles matched to your skills.'
         : 'You currently have no applications under this status filter.',
       actionLabel: activeStatus === 'All' ? 'Browse Jobs' : 'View All Applications',
       actionAttrs: activeStatus === 'All' ? 'data-nav="student-jobs"' : 'data-app-tab="All"'
@@ -880,11 +880,11 @@ function openApplyModal(jobId) {
         </div>
         <div class="form-group">
           <label class="form-label">Attached Resume / CV <span class="req">*</span></label>
-          <input type="text" class="form-control" id="apply-cv-name" value="${student.cv ? escapeHtml(student.cv.fileName) : 'Sokha_Chan_CADT_CV_2026.pdf'}" required />
+          <input type="text" class="form-control" id="apply-cv-name" value="${student.cv ? escapeHtml(student.cv.fileName) : 'Sokha_Chan_Resume_2026.pdf'}" required />
         </div>
         <div class="form-group">
           <label class="form-label">Why are you a great fit for this role? <span class="req">*</span></label>
-          <textarea class="form-control" id="apply-cover-note" placeholder="Highlight your CADT coursework, relevant projects, or enthusiasm..." required></textarea>
+          <textarea class="form-control" id="apply-cover-note" placeholder="Highlight your university coursework, relevant projects, or enthusiasm..." required></textarea>
         </div>
         <button type="submit" class="btn btn-primary btn-block">Submit Application</button>
       </form>

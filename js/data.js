@@ -1,6 +1,6 @@
 /* ==========================================================================
    CareerConnect – Realistic Sample Dataset & State Persistence
-   Context: Cambodia Academy of Digital Technology (CADT) & Cambodian Tech Ecosystem
+   Context: Cambodian Universities & Tech Ecosystem
    ========================================================================== */
 
 const STORAGE_KEY = 'careerconnect_state_v1';
@@ -133,7 +133,7 @@ const DEFAULT_DATA = {
       featured: true,
       status: 'Active',
       skills: ['HTML/CSS', 'JavaScript', 'React', 'Git', 'REST API'],
-      description: 'Join Wing Bank’s Digital Channels squad to help build responsive, accessible web dashboards and customer onboarding flows used across Cambodia. Ideal for CADT 3rd- or 4th-year Computer Science students.',
+      description: 'Join Wing Bank’s Digital Channels squad to help build responsive, accessible web dashboards and customer onboarding flows used across Cambodia. Ideal for 3rd- or 4th-year Computer Science or Software Engineering students.',
       responsibilities: [
         'Build reusable UI components using React, HTML5, and modern CSS.',
         'Collaborate with UI/UX designers to translate Figma wireframes into pixel-accurate interfaces.',
@@ -141,7 +141,7 @@ const DEFAULT_DATA = {
         'Participate in weekly sprint reviews and code quality walkthroughs.'
       ],
       qualifications: [
-        'Currently pursuing a B.Sc. in Computer Science, Software Engineering, or related field at CADT or accredited university.',
+        'Currently pursuing a B.Sc. in Computer Science, Software Engineering, or related field at an accredited university.',
         'Solid understanding of HTML, CSS, ES6+ JavaScript, and responsive web design.',
         'Familiarity with Git version control and component-based UI.',
         'Strong problem-solving mindset and eagerness to learn in a fast-paced FinTech team.'
@@ -272,7 +272,7 @@ const DEFAULT_DATA = {
         'Support Docker-based service deployments and uptime monitoring.'
       ],
       qualifications: [
-        'CADT Telecom & Networking student (Year 3 or 4) or recent graduate.',
+        'Telecom & Networking university student (Year 3 or 4) or recent graduate.',
         'CCNA coursework or equivalent networking lab experience.'
       ]
     },
@@ -333,19 +333,19 @@ const DEFAULT_DATA = {
       id: 'stu-1',
       fullName: 'Sokha Chan',
       initials: 'SC',
-      email: 'sokha.chan@student.cadt.edu.kh',
+      email: 'sokha.chan@student.edu.kh',
       phone: '+855 12 489 320',
       location: 'Phnom Penh, Cambodia',
-      university: 'Cambodia Academy of Digital Technology (CADT)',
+      university: 'Institute of Technology of Cambodia (ITC)',
       major: 'B.Sc. in Computer Science',
       year: 'Year 3 (Class of 2027)',
       gpa: '3.78 / 4.00',
-      headline: 'Aspiring Full-Stack & Frontend Engineer | CADT Computer Science Student',
-      bio: 'Passionate Computer Science junior at CADT focused on building clean, accessible web applications with React, Node.js, and MySQL. Looking for a dynamic internship to apply engineering fundamentals to real Cambodian products.',
+      headline: 'Aspiring Full-Stack & Frontend Engineer | Computer Science Student',
+      bio: 'Passionate Computer Science junior focused on building clean, accessible web applications with React, Node.js, and MySQL. Looking for a dynamic internship to apply engineering fundamentals to real Cambodian products.',
       skills: ['HTML/CSS', 'JavaScript', 'React', 'Node.js', 'MySQL', 'Figma', 'Git', 'REST API'],
       education: [
         {
-          school: 'Cambodia Academy of Digital Technology (CADT)',
+          school: 'Institute of Technology of Cambodia (ITC)',
           degree: 'Bachelor of Science in Computer Science',
           period: '2023 – 2027 (Expected)',
           details: 'Dean’s List Scholar • Relevant coursework: Data Structures, Web Development, Database Systems (MySQL), UI/UX Design.'
@@ -360,17 +360,17 @@ const DEFAULT_DATA = {
       experience: [
         {
           role: 'Student Web Lab Assistant',
-          org: 'CADT Innovation Center',
+          org: 'University Innovation Center',
           period: 'May 2026 – Present',
           details: 'Mentored Year 1–2 students in HTML/CSS, JavaScript fundamentals, and Git workflows during weekly coding clinics.'
         }
       ],
       projects: [
         {
-          name: 'CADT Campus Study Hub',
+          name: 'Campus Study Hub',
           tech: 'React, Node.js, MySQL',
-          link: 'github.com/sokhachan/cadt-study-hub',
-          summary: 'Peer-to-peer course note sharing and study group scheduler used by 180+ CADT students.'
+          link: 'github.com/sokhachan/campus-study-hub',
+          summary: 'Peer-to-peer course note sharing and study group scheduler used by 180+ university students.'
         },
         {
           name: 'Khmer FinLit Budget Tracker',
@@ -380,7 +380,7 @@ const DEFAULT_DATA = {
         }
       ],
       cv: {
-        fileName: 'Sokha_Chan_CADT_CV_2026.pdf',
+        fileName: 'Sokha_Chan_CV_2026.pdf',
         fileSize: '420 KB',
         uploadedAt: '2026-11-05'
       },
@@ -390,10 +390,10 @@ const DEFAULT_DATA = {
       id: 'stu-2',
       fullName: 'Dara Pich',
       initials: 'DP',
-      email: 'dara.pich@student.cadt.edu.kh',
+      email: 'dara.pich@student.edu.kh',
       phone: '+855 96 712 441',
       location: 'Phnom Penh, Cambodia',
-      university: 'Cambodia Academy of Digital Technology (CADT)',
+      university: 'Royal University of Phnom Penh (RUPP)',
       major: 'B.Sc. in Data Science',
       year: 'Year 4 (Class of 2026)',
       gpa: '3.85 / 4.00',
@@ -402,7 +402,7 @@ const DEFAULT_DATA = {
       skills: ['Python', 'SQL', 'MySQL', 'Machine Learning', 'Data Visualization', 'Power BI'],
       education: [
         {
-          school: 'Cambodia Academy of Digital Technology (CADT)',
+          school: 'Royal University of Phnom Penh (RUPP)',
           degree: 'Bachelor of Science in Data Science',
           period: '2022 – 2026',
           details: 'Capstone Project: Khmer Sentiment Analysis for Local E-Commerce.'
@@ -428,10 +428,10 @@ const DEFAULT_DATA = {
       id: 'stu-3',
       fullName: 'Malis Keo',
       initials: 'MK',
-      email: 'malis.keo@student.cadt.edu.kh',
+      email: 'malis.keo@student.edu.kh',
       phone: '+855 77 305 890',
       location: 'Phnom Penh, Cambodia',
-      university: 'Cambodia Academy of Digital Technology (CADT)',
+      university: 'National University of Management (NUM)',
       major: 'B.Sc. in E-Commerce',
       year: 'Year 3',
       gpa: '3.62 / 4.00',
@@ -440,10 +440,10 @@ const DEFAULT_DATA = {
       skills: ['Figma', 'Wireframing', 'User Research', 'Design Systems', 'HTML/CSS'],
       education: [
         {
-          school: 'Cambodia Academy of Digital Technology (CADT)',
+          school: 'National University of Management (NUM)',
           degree: 'Bachelor of Science in E-Commerce',
           period: '2023 – 2027',
-          details: 'Member of CADT Design Guild.'
+          details: 'Member of University Design Guild.'
         }
       ],
       experience: [],
@@ -490,8 +490,8 @@ const DEFAULT_DATA = {
       studentId: 'stu-1',
       appliedDate: '2026-11-10',
       status: 'Under Review',
-      cvUsed: 'Sokha_Chan_CADT_CV_2026.pdf',
-      coverNote: 'I am a Year 3 Computer Science student at CADT with hands-on React and REST API project experience. I would be thrilled to contribute to Wing Bank’s digital web experiences.',
+      cvUsed: 'Sokha_Chan_CV_2026.pdf',
+      coverNote: 'I am a Year 3 Computer Science university student with hands-on React and REST API project experience. I would be thrilled to contribute to Wing Bank’s digital web experiences.',
       timeline: [
         { date: '2026-11-10', label: 'Application Submitted' },
         { date: '2026-11-11', label: 'Reviewed by Wing Bank HR & Frontend Lead' }
@@ -503,7 +503,7 @@ const DEFAULT_DATA = {
       studentId: 'stu-1',
       appliedDate: '2026-11-08',
       status: 'Pending',
-      cvUsed: 'Sokha_Chan_CADT_CV_2026.pdf',
+      cvUsed: 'Sokha_Chan_CV_2026.pdf',
       coverNote: 'Excited to learn enterprise security monitoring and SIEM operations with ABA Bank’s team.',
       timeline: [
         { date: '2026-11-08', label: 'Application Submitted' }
@@ -515,8 +515,8 @@ const DEFAULT_DATA = {
       studentId: 'stu-1',
       appliedDate: '2026-11-03',
       status: 'Accepted',
-      cvUsed: 'Sokha_Chan_CADT_CV_2026.pdf',
-      coverNote: 'Attached my CADT Study Hub Figma prototypes and frontend component library work.',
+      cvUsed: 'Sokha_Chan_CV_2026.pdf',
+      coverNote: 'Attached my Campus Study Hub Figma prototypes and frontend component library work.',
       timeline: [
         { date: '2026-11-03', label: 'Application Submitted' },
         { date: '2026-11-05', label: 'Shortlisted for Portfolio Review' },
@@ -529,7 +529,7 @@ const DEFAULT_DATA = {
       studentId: 'stu-1',
       appliedDate: '2026-10-30',
       status: 'Rejected',
-      cvUsed: 'Sokha_Chan_CADT_CV_2026.pdf',
+      cvUsed: 'Sokha_Chan_CV_2026.pdf',
       coverNote: 'Applying for Junior QA Automation role to grow my automated testing skills.',
       timeline: [
         { date: '2026-10-30', label: 'Application Submitted' },
@@ -544,7 +544,7 @@ const DEFAULT_DATA = {
       appliedDate: '2026-11-11',
       status: 'Pending',
       cvUsed: 'Malis_Keo_Design_Portfolio_CV.pdf',
-      coverNote: 'Strong HTML/CSS and Figma collaboration background from CADT E-Commerce projects.',
+      coverNote: 'Strong HTML/CSS and Figma collaboration background from university E-Commerce projects.',
       timeline: [{ date: '2026-11-11', label: 'Application Submitted' }]
     },
     {
