@@ -167,7 +167,7 @@ function renderAdminOverviewSection() {
             <p class="text-xs text-muted mt-sm">No pending employer verification requests right now.</p>
           </div>
         ` : AppState.companies.filter(c => !c.verified).map(c => `
-          <div class="card card-compact" style="background:var(--color-warning-bg);border-color:#FCD34D;box-shadow:none;">
+          <div class="card card-compact" style="background:var(--color-warning-bg);border-color:var(--color-warning-border);box-shadow:none;">
             <div class="flex-between">
               <div>
                 <div class="font-semibold text-sm">${escapeHtml(c.name)}</div>

@@ -4,15 +4,15 @@
 
 function renderDesignSystemPage(mobileTab = 'm-dashboard') {
   const colors = [
-    { name: 'Primary Blue', hex: '#2563EB', role: 'Primary CTAs, active links, highlights' },
-    { name: 'Secondary Navy', hex: '#14213D', role: 'Headings, footer, high-contrast surfaces' },
-    { name: 'Background Light', hex: '#F8FAFC', role: 'Page canvas background' },
-    { name: 'Card Surface', hex: '#FFFFFF', role: 'Elevated cards, modals, tables' },
-    { name: 'Text Primary', hex: '#1E293B', role: 'Body copy & table text' },
-    { name: 'Muted Slate', hex: '#64748B', role: 'Metadata, labels, secondary text' },
-    { name: 'Success Green', hex: '#16A34A', role: 'Accepted status & verified badges' },
-    { name: 'Warning Amber', hex: '#D97706', role: 'Pending status & deadlines' },
-    { name: 'Danger Red', hex: '#DC2626', role: 'Rejected status & destructive actions' }
+    { name: 'Primary Terracotta', hex: '#BE3F24', role: 'Primary CTAs, active links, highlights' },
+    { name: 'Logo Terracotta', hex: '#D94826', role: 'Aperture Frame logo accent' },
+    { name: 'Light Terracotta', hex: '#FBEEE9', role: 'Selected pills & subtle active backgrounds' },
+    { name: 'Charcoal', hex: '#141619', role: 'Dark headers, footers, strong headings' },
+    { name: 'Warm Off-White', hex: '#F5F4F0', role: 'Page canvas background' },
+    { name: 'Card Surface', hex: '#FFFFFF', role: 'Elevated cards, dialogs, tables' },
+    { name: 'Warm Border', hex: '#E4E2DC', role: 'Card borders & dividers' },
+    { name: 'Success Green', hex: '#16A34A', role: 'Accepted status & matched skills' },
+    { name: 'Warning Amber', hex: '#D97706', role: 'Pending status & missing requirements' }
   ];
 
   const student = getStudent(AppState.currentStudentId);
@@ -23,7 +23,7 @@ function renderDesignSystemPage(mobileTab = 'm-dashboard') {
       <div class="flex-between mb-lg" style="flex-wrap:wrap;">
         <div>
           <span class="badge badge-blue">Figma Deliverables • Section 1 & Section 5</span>
-          <h1 style="font-size:1.75rem;margin-top:8px;">CareerConnect Design System & Mobile UI</h1>
+          <h1 style="font-size:1.75rem;margin-top:8px;">InternLens KH Design System & Mobile UI</h1>
           <p class="text-muted text-sm">Reusable tokens, typography scale, component library, and interactive 390px mobile responsive screens.</p>
         </div>
         <button type="button" class="btn btn-primary btn-sm" data-switch-role="guest" data-nav="landing">Back to Web App</button>
@@ -49,22 +49,22 @@ function renderDesignSystemPage(mobileTab = 'm-dashboard') {
       <!-- 2. Typography & Buttons -->
       <div class="grid grid-2 mb-lg">
         <div class="card">
-          <h2 style="font-size:1.2rem;margin-bottom:14px;">2. Typography (Poppins & Inter)</h2>
+          <h2 style="font-size:1.2rem;margin-bottom:14px;">2. Typography (Plus Jakarta Sans, Inter & JetBrains Mono)</h2>
           <div class="flex" style="flex-direction:column;gap:12px;">
             <div>
-              <span class="text-xs text-muted">H1 Display • Poppins Bold 36px</span>
+              <span class="text-xs text-muted">H1 Display • Plus Jakarta Sans Bold 36px</span>
               <div style="font-family:var(--font-heading);font-size:2rem;font-weight:700;color:var(--color-secondary);">Find Your Future Career</div>
             </div>
             <div>
-              <span class="text-xs text-muted">H2 Section • Poppins SemiBold 24px</span>
+              <span class="text-xs text-muted">H2 Section • Plus Jakarta Sans SemiBold 24px</span>
               <div style="font-family:var(--font-heading);font-size:1.45rem;font-weight:600;color:var(--color-secondary);">Featured Internships</div>
             </div>
             <div>
-              <span class="text-xs text-muted">H3 Card Title • Poppins SemiBold 18px</span>
+              <span class="text-xs text-muted">H3 Card Title • Plus Jakarta Sans SemiBold 18px</span>
               <div style="font-family:var(--font-heading);font-size:1.1rem;font-weight:600;color:var(--color-secondary);">Frontend Developer Intern</div>
             </div>
             <div>
-              <span class="text-xs text-muted">Body • Inter Regular 15px / 1.6</span>
+              <span class="text-xs text-muted">Body • Inter Regular 15px / 1.6 • Metrics • JetBrains Mono</span>
               <p class="text-sm text-muted">Clean, legible hierarchy optimized for university students scanning job requirements on desktop and mobile.</p>
             </div>
           </div>
@@ -74,7 +74,7 @@ function renderDesignSystemPage(mobileTab = 'm-dashboard') {
           <h2 style="font-size:1.2rem;margin-bottom:14px;">3. Buttons, Badges & Form Controls</h2>
           <div class="flex" style="flex-wrap:wrap;gap:10px;margin-bottom:18px;">
             <button type="button" class="btn btn-primary">Primary Action</button>
-            <button type="button" class="btn btn-secondary">Secondary Navy</button>
+            <button type="button" class="btn btn-secondary">Charcoal Secondary</button>
             <button type="button" class="btn btn-outline">Outline</button>
             <button type="button" class="btn btn-success">Accept</button>
             <button type="button" class="btn btn-danger-outline">Reject</button>
@@ -112,12 +112,12 @@ function renderDesignSystemPage(mobileTab = 'm-dashboard') {
           <div class="mobile-device-notch"><span></span></div>
           <div class="mobile-device-screen">
             <div class="flex-between mb-md" style="padding-bottom:10px;border-bottom:1px solid var(--color-border);">
-              <span class="font-semibold text-sm" style="color:var(--color-secondary);">Career<em style="font-style:normal;color:var(--color-primary);">Connect</em></span>
+              <span class="brand-logo brand-logo-sm">${renderBrandMark(20)}<span class="brand-wordmark">InternLens</span><span class="brand-kh-badge">KH</span></span>
               <div class="user-avatar" style="width:28px;height:28px;font-size:0.7rem;">${escapeHtml(student.initials)}</div>
             </div>
 
             ${mobileTab === 'm-dashboard' ? `
-              <div class="card card-compact mb-md" style="background:linear-gradient(135deg,#2563EB,#14213D);color:#FFFFFF;">
+              <div class="card card-compact mb-md" style="background:var(--color-charcoal);color:#FFFFFF;">
                 <div class="text-xs" style="opacity:0.85;">Student Portal</div>
                 <div class="font-semibold" style="font-size:1.05rem;margin-top:2px;">Hi, ${escapeHtml(student.fullName.split(' ')[0])}!</div>
                 <div class="text-xs mt-sm" style="opacity:0.9;">${AppState.applications.filter(a => a.studentId === student.id).length} Applications • ${AppState.savedJobIds.length} Saved Jobs</div>

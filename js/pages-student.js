@@ -880,7 +880,7 @@ function openApplyModal(jobId) {
         </div>
         <div class="form-group">
           <label class="form-label">Attached Resume / CV <span class="req">*</span></label>
-          <input type="text" class="form-control" id="apply-cv-name" value="${student.cv ? escapeHtml(student.cv.fileName) : 'Sokha_Chan_Resume_2026.pdf'}" required />
+          <input type="text" class="form-control" id="apply-cv-name" value="${student.cv ? escapeHtml(student.cv.fileName) : 'Vireak_Jame_CV_2026.pdf'}" required />
         </div>
         <div class="form-group">
           <label class="form-label">Why are you a great fit for this role? <span class="req">*</span></label>

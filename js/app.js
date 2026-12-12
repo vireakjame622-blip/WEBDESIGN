@@ -85,7 +85,7 @@ function renderPrototypeBar() {
   return `
     <div class="prototype-bar" id="prototype-bar">
       <div class="prototype-bar-left">
-        <span class="prototype-badge">CAREERCONNECT</span>
+        <span class="prototype-badge">INTERNLENS KH</span>
 
         <!-- Desktop Direct Portal Switcher -->
         <div class="prototype-roles prototype-roles-desktop" role="navigation" aria-label="Portals">
@@ -1124,7 +1124,7 @@ document.addEventListener('click', (e) => {
     const stu = getStudent(id);
     showConfirmDialog({
       title: 'Remove Student Account',
-      message: `Remove ${stu.fullName} from CareerConnect?`,
+      message: `Remove ${stu.fullName} from InternLens KH?`,
       confirmLabel: 'Remove',
       danger: true,
       onConfirm: () => {

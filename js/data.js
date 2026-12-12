@@ -3,7 +3,7 @@
    Context: Cambodian Universities & Tech Ecosystem
    ========================================================================== */
 
-const STORAGE_KEY = 'careerconnect_state_v1';
+const STORAGE_KEY = 'careerconnect_state_v4';
 
 const DEFAULT_DATA = {
   role: 'guest', // 'guest' | 'student' | 'company' | 'admin' | 'design-system'
@@ -115,6 +115,146 @@ const DEFAULT_DATA = {
       verified: false,
       status: 'Pending',
       description: 'Social enterprise tech agency crafting digital platforms, branding, and e-commerce systems for local SMEs.'
+    },
+    {
+      id: 'comp-7',
+      name: 'ACLEDA Bank Plc.',
+      initials: 'AC',
+      logo: 'assets/logos/acleda.png',
+      color: '#1B365D',
+      industry: 'Banking & FinTech',
+      location: 'Phnom Penh',
+      size: '1000+ Employees',
+      website: 'https://www.acledabank.com.kh',
+      verified: true,
+      status: 'Active',
+      description: 'Cambodia’s largest commercial bank building ACLEDA Mobile, core banking platforms, and enterprise cybersecurity systems.'
+    },
+    {
+      id: 'comp-8',
+      name: 'Cellcard (CamGSM)',
+      initials: 'CC',
+      logo: 'assets/logos/cellcard.png',
+      color: '#F59E0B',
+      industry: 'Telecommunications & Digital',
+      location: 'Phnom Penh',
+      size: '500+ Employees',
+      website: 'https://www.cellcard.com.kh',
+      verified: true,
+      status: 'Active',
+      description: 'Cambodia’s homegrown mobile network operator investing in 5G networks, gaming ecosystems, cloud services, and data analytics.'
+    },
+    {
+      id: 'comp-9',
+      name: 'Metfone (Viettel Cambodia)',
+      initials: 'MF',
+      logo: 'assets/logos/metfone.png',
+      color: '#DC2626',
+      industry: 'Telecommunications & IT',
+      location: 'Phnom Penh',
+      size: '1000+ Employees',
+      website: 'https://www.metfone.com.kh',
+      verified: true,
+      status: 'Active',
+      description: 'Leading telecommunications and digital infrastructure provider delivering nationwide fiber, enterprise IT, and e-government platforms.'
+    },
+    {
+      id: 'comp-10',
+      name: 'EZECOM',
+      initials: 'EZ',
+      logo: 'assets/logos/ezecom.png',
+      color: '#6D28D9',
+      industry: 'ISP & Cloud Infrastructure',
+      location: 'Phnom Penh',
+      size: '200–500 Employees',
+      website: 'https://www.ezecom.com.kh',
+      verified: true,
+      status: 'Active',
+      description: 'Premier Cambodian internet service provider and cloud infrastructure partner specializing in enterprise connectivity, DevOps, and network security.'
+    },
+    {
+      id: 'comp-11',
+      name: 'Nham24',
+      initials: 'N2',
+      logo: 'assets/logos/nham24.png',
+      color: '#0D9488',
+      industry: 'Food & Delivery Tech',
+      location: 'Phnom Penh',
+      size: '150–300 Employees',
+      website: 'https://nham24.com',
+      verified: true,
+      status: 'Active',
+      description: 'Cambodia’s homegrown super-app team building high-scale mobile delivery, logistics, and e-commerce experiences.'
+    },
+    {
+      id: 'comp-12',
+      name: 'Slash',
+      initials: 'SL',
+      logo: 'assets/logos/slash.png',
+      color: '#EA580C',
+      industry: 'Software & Venture Studio',
+      location: 'Phnom Penh (Hybrid)',
+      size: '50–100 Employees',
+      website: 'https://slash.co',
+      verified: true,
+      status: 'Active',
+      description: 'Product engineering and venture studio co-building AI-powered web and mobile products with global startups and regional enterprises.'
+    },
+    {
+      id: 'comp-13',
+      name: 'Sabay Digital',
+      initials: 'SB',
+      logo: 'assets/logos/sabay.png',
+      color: '#0284C7',
+      industry: 'Digital Media & Gaming',
+      location: 'Phnom Penh',
+      size: '100–250 Employees',
+      website: 'https://sabay.com',
+      verified: true,
+      status: 'Active',
+      description: 'Cambodia’s pioneer digital entertainment, media, and online publishing platform serving millions of young Khmer readers and gamers.'
+    },
+    {
+      id: 'comp-14',
+      name: 'KOOMPI',
+      initials: 'KP',
+      logo: 'assets/logos/koompi.png',
+      color: '#141619',
+      industry: 'Hardware & Open-Source OS',
+      location: 'Phnom Penh',
+      size: '30–60 Employees',
+      website: 'https://koompi.com',
+      verified: true,
+      status: 'Active',
+      description: 'Cambodian open-source hardware and Linux OS builder empowering students and schools with affordable laptops and developer tools.'
+    },
+    {
+      id: 'comp-15',
+      name: 'Techo Startup Center',
+      initials: 'TS',
+      logo: 'assets/logos/techostartup.png',
+      color: '#1D4ED8',
+      industry: 'GovTech & Startup Hub',
+      location: 'Phnom Penh',
+      size: '50–100 Employees',
+      website: 'https://techostartup.center',
+      verified: true,
+      status: 'Active',
+      description: 'National startup accelerator and digital innovation center supporting Cambodian tech founders, GovTech engineering, and university talent.'
+    },
+    {
+      id: 'comp-16',
+      name: 'CamboTicket',
+      initials: 'CT',
+      logo: 'assets/logos/camboticket.png',
+      color: '#1E40AF',
+      industry: 'Travel Tech & E-Commerce',
+      location: 'Phnom Penh',
+      size: '30–60 Employees',
+      website: 'https://www.camboticket.com',
+      verified: true,
+      status: 'Active',
+      description: 'Online travel booking platform connecting travelers with bus, ferry, and private transfer operators across Cambodia, Thailand, and Vietnam.'
     }
   ],
 
@@ -325,15 +465,140 @@ const DEFAULT_DATA = {
         '1 year of internship or project experience in QA or software development.',
         'Familiarity with JavaScript testing frameworks and Postman.'
       ]
+    },
+    {
+      id: 'job-9',
+      companyId: 'comp-7',
+      title: 'Mobile App Developer Intern (Flutter)',
+      category: 'Software Engineering',
+      location: 'Phnom Penh',
+      jobType: 'Internship',
+      experienceLevel: 'Student / No Experience',
+      salary: '$300 – $450 / month',
+      postedDate: '2026-11-11',
+      deadline: '2026-12-18',
+      featured: false,
+      status: 'Active',
+      skills: ['Flutter', 'Dart', 'REST API', 'Git', 'UI/UX'],
+      description: 'Join ACLEDA Bank’s Mobile Banking squad to assist with UI components, API integration, and automated testing for ACLEDA Mobile.',
+      responsibilities: [
+        'Build responsive Flutter screens from approved design specs.',
+        'Integrate secure RESTful banking endpoints in staging environments.',
+        'Write widget tests and document mobile component usage.'
+      ],
+      qualifications: [
+        'Year 3 or 4 Computer Science / Software Engineering student.',
+        'Hands-on academic or personal project built with Flutter or React Native.'
+      ]
+    },
+    {
+      id: 'job-10',
+      companyId: 'comp-8',
+      title: 'Data Analytics & BI Intern',
+      category: 'Data Science & AI',
+      location: 'Phnom Penh',
+      jobType: 'Internship',
+      experienceLevel: 'Student / No Experience',
+      salary: '$280 – $400 / month',
+      postedDate: '2026-11-10',
+      deadline: '2026-12-20',
+      featured: false,
+      status: 'Active',
+      skills: ['SQL', 'Python', 'Power BI', 'Data Visualization', 'Excel'],
+      description: 'Work with Cellcard’s Consumer Insights team to analyze subscriber behavior, campaign performance, and 5G adoption dashboards.',
+      responsibilities: [
+        'Prepare weekly SQL queries and clean telecom datasets.',
+        'Build interactive Power BI dashboards for product managers.',
+        'Present data findings to cross-functional commercial teams.'
+      ],
+      qualifications: [
+        'Pursuing a degree in Data Science, Statistics, or Computer Science.',
+        'Comfortable writing SQL joins and creating charts in Power BI or Python.'
+      ]
+    },
+    {
+      id: 'job-11',
+      companyId: 'comp-10',
+      title: 'Cloud & DevOps Intern',
+      category: 'Networking & Telecom',
+      location: 'Phnom Penh',
+      jobType: 'Internship',
+      experienceLevel: 'Student / No Experience',
+      salary: '$300 – $420 / month',
+      postedDate: '2026-11-09',
+      deadline: '2026-12-16',
+      featured: false,
+      status: 'Active',
+      skills: ['Linux', 'Docker', 'Networking', 'AWS', 'Git'],
+      description: 'Learn enterprise cloud hosting, CI/CD automation, and network monitoring alongside EZECOM’s infrastructure engineers.',
+      responsibilities: [
+        'Assist with Linux server provisioning and Docker container deployments.',
+        'Monitor network uptime dashboards and log alerts.',
+        'Document infrastructure runbooks and backup procedures.'
+      ],
+      qualifications: [
+        'Telecommunications, Networking, or Computer Science university student.',
+        'Familiarity with Linux terminal basics and TCP/IP networking.'
+      ]
+    },
+    {
+      id: 'job-12',
+      companyId: 'comp-12',
+      title: 'Full-Stack & Product Design Intern',
+      category: 'UI/UX & Product Design',
+      location: 'Hybrid',
+      jobType: 'Internship',
+      experienceLevel: 'Student / No Experience',
+      salary: '$320 – $480 / month',
+      postedDate: '2026-11-08',
+      deadline: '2026-12-22',
+      featured: false,
+      status: 'Active',
+      skills: ['Figma', 'React', 'JavaScript', 'HTML/CSS', 'Design Systems'],
+      description: 'Collaborate with Slash’s venture studio engineers and product designers to prototype and ship modern SaaS products.',
+      responsibilities: [
+        'Create clickable Figma prototypes and reusable UI components.',
+        'Pair with engineers to implement responsive React interfaces.',
+        'Participate in weekly design critiques and user testing.'
+      ],
+      qualifications: [
+        'University student with a portfolio of Figma or frontend web projects.',
+        'Strong eye for typography, spacing, and usability.'
+      ]
+    },
+    {
+      id: 'job-13',
+      companyId: 'comp-14',
+      title: 'Linux & Systems Engineering Intern',
+      category: 'Cybersecurity',
+      location: 'Phnom Penh',
+      jobType: 'Internship',
+      experienceLevel: 'Student / No Experience',
+      salary: '$250 – $380 / month',
+      postedDate: '2026-11-07',
+      deadline: '2026-12-19',
+      featured: false,
+      status: 'Active',
+      skills: ['Linux', 'Git', 'Python', 'Networking', 'HTML/CSS'],
+      description: 'Contribute to KOOMPI OS packaging, open-source developer tools, and school lab deployments across Cambodia.',
+      responsibilities: [
+        'Test and package Linux desktop applications for KOOMPI OS.',
+        'Write automation scripts in Bash and Python for system setup.',
+        'Collaborate with open-source maintainers on GitHub.'
+      ],
+      qualifications: [
+        'Enthusiasm for Linux, open-source software, and systems engineering.',
+        'Basic experience with Git and command-line scripting.'
+      ]
     }
   ],
 
   students: [
     {
       id: 'stu-1',
-      fullName: 'Sokha Chan',
-      initials: 'SC',
-      email: 'sokha.chan@student.edu.kh',
+      fullName: 'Vireak Jame',
+      initials: 'VJ',
+      email: 'vireak.jame@student.edu.kh',
       phone: '+855 12 489 320',
       location: 'Phnom Penh, Cambodia',
       university: 'Institute of Technology of Cambodia (ITC)',
@@ -369,18 +634,18 @@ const DEFAULT_DATA = {
         {
           name: 'Campus Study Hub',
           tech: 'React, Node.js, MySQL',
-          link: 'github.com/sokhachan/campus-study-hub',
+          link: 'github.com/vireakjame/campus-study-hub',
           summary: 'Peer-to-peer course note sharing and study group scheduler used by 180+ university students.'
         },
         {
           name: 'Khmer FinLit Budget Tracker',
           tech: 'HTML, CSS, JavaScript, Chart.js',
-          link: 'github.com/sokhachan/khmer-budget',
+          link: 'github.com/vireakjame/khmer-budget',
           summary: 'Bilingual student expense tracker supporting KHR and USD budgeting.'
         }
       ],
       cv: {
-        fileName: 'Sokha_Chan_CV_2026.pdf',
+        fileName: 'Vireak_Jame_CV_2026.pdf',
         fileSize: '420 KB',
         uploadedAt: '2026-11-05'
       },
@@ -388,9 +653,9 @@ const DEFAULT_DATA = {
     },
     {
       id: 'stu-2',
-      fullName: 'Dara Pich',
-      initials: 'DP',
-      email: 'dara.pich@student.edu.kh',
+      fullName: 'Lam Chikheang',
+      initials: 'LC',
+      email: 'lam.chikheang@student.edu.kh',
       phone: '+855 96 712 441',
       location: 'Phnom Penh, Cambodia',
       university: 'Royal University of Phnom Penh (RUPP)',
@@ -413,12 +678,12 @@ const DEFAULT_DATA = {
         {
           name: 'Phnom Penh Traffic Predictor',
           tech: 'Python, scikit-learn',
-          link: 'github.com/darapich/traffic-ml',
+          link: 'github.com/lamchikheang/traffic-ml',
           summary: 'Time-series congestion forecasting notebook.'
         }
       ],
       cv: {
-        fileName: 'Dara_Pich_DataScience_CV.pdf',
+        fileName: 'Lam_Chikheang_DataScience_CV.pdf',
         fileSize: '510 KB',
         uploadedAt: '2026-11-01'
       },
@@ -426,9 +691,9 @@ const DEFAULT_DATA = {
     },
     {
       id: 'stu-3',
-      fullName: 'Malis Keo',
-      initials: 'MK',
-      email: 'malis.keo@student.edu.kh',
+      fullName: 'Teramoto Ken',
+      initials: 'TK',
+      email: 'teramoto.ken@student.edu.kh',
       phone: '+855 77 305 890',
       location: 'Phnom Penh, Cambodia',
       university: 'National University of Management (NUM)',
@@ -449,20 +714,20 @@ const DEFAULT_DATA = {
       experience: [],
       projects: [],
       cv: {
-        fileName: 'Malis_Keo_Design_Portfolio_CV.pdf',
-        fileSize: '1.1 MB',
-        uploadedAt: '2026-11-04'
+        fileName: 'Teramoto_Ken_Design_Portfolio_CV.pdf',
+        fileSize: '510 KB',
+        uploadedAt: '2026-11-01'
       },
       status: 'Active'
     },
     {
       id: 'stu-4',
-      fullName: 'Vannak Ros',
-      initials: 'VR',
-      email: 'vannak.ros@rupp.edu.kh',
-      phone: '+855 89 551 209',
+      fullName: 'Phin Sophanea',
+      initials: 'PS',
+      email: 'phin.sophanea@student.edu.kh',
+      phone: '+855 12 345 678',
       location: 'Phnom Penh, Cambodia',
-      university: 'Royal University of Phnom Penh (RUPP)',
+      university: 'Cambodia Academy of Digital Technology (CADT)',
       major: 'B.Sc. in Information Technology',
       year: 'Year 4',
       gpa: '3.45 / 4.00',
@@ -473,11 +738,11 @@ const DEFAULT_DATA = {
       experience: [],
       projects: [],
       cv: {
-        fileName: 'Vannak_Ros_IT_CV.pdf',
+        fileName: 'Phin_Sophanea_IT_CV.pdf',
         fileSize: '380 KB',
         uploadedAt: '2026-10-28'
       },
-      status: 'Suspended'
+      status: 'Active'
     }
   ],
 
@@ -490,7 +755,7 @@ const DEFAULT_DATA = {
       studentId: 'stu-1',
       appliedDate: '2026-11-10',
       status: 'Under Review',
-      cvUsed: 'Sokha_Chan_CV_2026.pdf',
+      cvUsed: 'Vireak_Jame_CV_2026.pdf',
       coverNote: 'I am a Year 3 Computer Science university student with hands-on React and REST API project experience. I would be thrilled to contribute to Wing Bank’s digital web experiences.',
       timeline: [
         { date: '2026-11-10', label: 'Application Submitted' },
@@ -503,7 +768,7 @@ const DEFAULT_DATA = {
       studentId: 'stu-1',
       appliedDate: '2026-11-08',
       status: 'Pending',
-      cvUsed: 'Sokha_Chan_CV_2026.pdf',
+      cvUsed: 'Vireak_Jame_CV_2026.pdf',
       coverNote: 'Excited to learn enterprise security monitoring and SIEM operations with ABA Bank’s team.',
       timeline: [
         { date: '2026-11-08', label: 'Application Submitted' }
@@ -515,7 +780,7 @@ const DEFAULT_DATA = {
       studentId: 'stu-1',
       appliedDate: '2026-11-03',
       status: 'Accepted',
-      cvUsed: 'Sokha_Chan_CV_2026.pdf',
+      cvUsed: 'Vireak_Jame_CV_2026.pdf',
       coverNote: 'Attached my Campus Study Hub Figma prototypes and frontend component library work.',
       timeline: [
         { date: '2026-11-03', label: 'Application Submitted' },
@@ -529,7 +794,7 @@ const DEFAULT_DATA = {
       studentId: 'stu-1',
       appliedDate: '2026-10-30',
       status: 'Rejected',
-      cvUsed: 'Sokha_Chan_CV_2026.pdf',
+      cvUsed: 'Vireak_Jame_CV_2026.pdf',
       coverNote: 'Applying for Junior QA Automation role to grow my automated testing skills.',
       timeline: [
         { date: '2026-10-30', label: 'Application Submitted' },
@@ -543,7 +808,7 @@ const DEFAULT_DATA = {
       studentId: 'stu-3',
       appliedDate: '2026-11-11',
       status: 'Pending',
-      cvUsed: 'Malis_Keo_Design_Portfolio_CV.pdf',
+      cvUsed: 'Teramoto_Ken_Design_Portfolio_CV.pdf',
       coverNote: 'Strong HTML/CSS and Figma collaboration background from university E-Commerce projects.',
       timeline: [{ date: '2026-11-11', label: 'Application Submitted' }]
     },
@@ -553,11 +818,23 @@ const DEFAULT_DATA = {
       studentId: 'stu-2',
       appliedDate: '2026-11-06',
       status: 'Under Review',
-      cvUsed: 'Dara_Pich_DataScience_CV.pdf',
+      cvUsed: 'Lam_Chikheang_DataScience_CV.pdf',
       coverNote: 'Experienced in Python test automation and SQL data validation.',
       timeline: [
         { date: '2026-11-06', label: 'Application Submitted' },
         { date: '2026-11-08', label: 'Technical Screening Scheduled' }
+      ]
+    },
+    {
+      id: 'app-7',
+      jobId: 'job-1',
+      studentId: 'stu-4',
+      appliedDate: '2026-11-11',
+      status: 'Pending',
+      cvUsed: 'Phin_Sophanea_IT_CV.pdf',
+      coverNote: 'Year 4 Information Technology student at CADT with Node.js, MySQL, Linux, and REST API experience eager to contribute to Wing Bank.',
+      timeline: [
+        { date: '2026-11-11', label: 'Application Submitted' }
       ]
     }
   ]

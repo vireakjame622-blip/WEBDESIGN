@@ -106,7 +106,7 @@ function renderPublicNavbar(activeRoute) {
           </div>
 
           <button type="button" class="mobile-nav-item ${activeRoute === 'about' ? 'active' : ''}" data-nav="about">
-            <span class="items-center" style="gap:10px;">${icon('user')} About CareerConnect</span>
+            <span class="items-center" style="gap:10px;">${icon('user')} About InternLens KH</span>
           </button>
 
           <div class="mobile-drawer-actions">
@@ -125,18 +125,19 @@ function renderFooter() {
       <div class="container">
         <div class="footer-grid">
           <div>
-            <div class="brand-logo" style="color:#FFFFFF;margin-bottom:12px;">
-              <span class="brand-mark">${icon('briefcase')}</span>
-              <span>Career<em style="color:#60A5FA;">Connect</em></span>
+            <div class="brand-logo brand-logo-inverted" style="margin-bottom:12px;">
+              ${renderBrandMark(28)}
+              <span class="brand-wordmark">InternLens</span>
+              <span class="brand-kh-badge">KH</span>
             </div>
-            <p class="text-sm" style="color:#94A3B8;max-width:300px;">
+            <p class="text-sm" style="color:var(--color-on-dark-muted);max-width:300px;">
               Connecting university students across Cambodia with verified tech internships, graduate roles, and career-launching employers.
             </p>
             <div class="social-pills">
-              <a href="#linkedin" class="social-pill" onclick="event.preventDefault();showToast('LinkedIn profile: CareerConnect Cambodia','info')" aria-label="LinkedIn">in</a>
-              <a href="#facebook" class="social-pill" onclick="event.preventDefault();showToast('Facebook page: @CareerConnectKH','info')" aria-label="Facebook">f</a>
-              <a href="#telegram" class="social-pill" onclick="event.preventDefault();showToast('Telegram Channel: t.me/careerconnect_kh','info')" aria-label="Telegram">tg</a>
-              <a href="#github" class="social-pill" onclick="event.preventDefault();showToast('GitHub: github.com/careerconnect-kh','info')" aria-label="GitHub">gh</a>
+              <a href="#linkedin" class="social-pill" onclick="event.preventDefault();showToast('LinkedIn profile: InternLens KH','info')" aria-label="LinkedIn">in</a>
+              <a href="#facebook" class="social-pill" onclick="event.preventDefault();showToast('Facebook page: @InternLensKH','info')" aria-label="Facebook">f</a>
+              <a href="#telegram" class="social-pill" onclick="event.preventDefault();showToast('Telegram Channel: t.me/internlens_kh','info')" aria-label="Telegram">tg</a>
+              <a href="#github" class="social-pill" onclick="event.preventDefault();showToast('GitHub: github.com/internlens-kh','info')" aria-label="GitHub">gh</a>
             </div>
           </div>
 
@@ -163,18 +164,18 @@ function renderFooter() {
           <div>
             <h4 class="footer-heading">Contact Us</h4>
             <ul class="footer-links">
-              <li style="color:#94A3B8;font-size:0.86rem;">Bridge 2, National Road 6A, Prek Leap, Chroy Changvar, Phnom Penh</li>
-              <li><a href="mailto:contact@careerconnect.kh">contact@careerconnect.kh</a></li>
-              <li style="color:#94A3B8;font-size:0.86rem;">+855 23 990 123</li>
+              <li style="color:var(--color-on-dark-muted);font-size:0.86rem;">Bridge 2, National Road 6A, Prek Leap, Chroy Changvar, Phnom Penh</li>
+              <li><a href="mailto:contact@internlens.kh">contact@internlens.kh</a></li>
+              <li style="color:var(--color-on-dark-muted);font-size:0.86rem;">+855 23 990 123</li>
             </ul>
           </div>
         </div>
 
-        <div class="flex-between mt-lg" style="flex-wrap:wrap;font-size:0.8rem;color:#94A3B8;">
-          <span>© 2026 CareerConnect Cambodia. Designed for All Cambodian University Students.</span>
+        <div class="flex-between mt-lg" style="flex-wrap:wrap;font-size:0.8rem;color:var(--color-on-dark-muted);">
+          <span>© 2026 InternLens KH. Designed for All Cambodian University Students.</span>
           <div class="items-center" style="gap:16px;">
-            <button type="button" class="text-xs" style="color:#94A3B8;background:none;border:none;cursor:pointer;text-decoration:underline;" id="footer-toggle-proto-btn">Portals Review Bar</button>
-            <button type="button" class="text-xs" style="color:#94A3B8;" data-switch-role="design-system" data-nav="design-system">Design System & Mobile Preview</button>
+            <button type="button" class="text-xs" style="color:var(--color-on-dark-muted);background:none;border:none;cursor:pointer;text-decoration:underline;" id="footer-toggle-proto-btn">Portals Review Bar</button>
+            <button type="button" class="text-xs" style="color:var(--color-on-dark-muted);" data-switch-role="design-system" data-nav="design-system">Design System & Mobile Preview</button>
             <span>Privacy Policy</span>
             <span>Terms of Service</span>
           </div>
@@ -369,7 +370,7 @@ function renderLandingPage() {
       <section class="section" style="background:var(--color-surface);border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border);">
         <div class="container">
           <div style="text-align:center;max-width:620px;margin:0 auto 40px;">
-            <h2 class="section-title">How CareerConnect Works</h2>
+            <h2 class="section-title">How InternLens KH Works</h2>
             <p class="section-subtitle">Go from student profile to your first tech internship in three simple steps.</p>
           </div>
 
@@ -398,10 +399,10 @@ function renderLandingPage() {
         <div class="container">
           <div class="benefits-banner">
             <div>
-              <span class="badge badge-blue" style="margin-bottom:14px;">Why Students Love CareerConnect</span>
+              <span class="badge badge-blue" style="margin-bottom:14px;">Why Students Love InternLens KH</span>
               <h2 style="font-size:1.85rem;margin-bottom:12px;">Built Specifically for Emerging Tech Talent in Cambodia</h2>
-              <p style="color:#CBD5E1;font-size:0.96rem;margin-bottom:24px;">
-                No clutter, no fake listings. Every company on CareerConnect is verified by our university career center team.
+              <p style="color:var(--color-on-dark-soft);font-size:0.96rem;margin-bottom:24px;">
+                No clutter, no fake listings. Every company on InternLens KH is verified by our university career center team.
               </p>
               <div class="items-center" style="gap:12px;flex-wrap:wrap;">
                 <button type="button" class="btn btn-primary" data-switch-role="student" data-nav="student-dashboard">Open Student Portal</button>
@@ -412,19 +413,19 @@ function renderLandingPage() {
             <div class="grid grid-2">
               <div class="benefit-item">
                 <h4 style="color:#FFFFFF;font-size:0.98rem;margin-bottom:6px;">Verified Employers Only</h4>
-                <p class="text-xs" style="color:#CBD5E1;">Admin-reviewed companies like Wing Bank, Smart Axiata, and Pathmazing.</p>
+                <p class="text-xs" style="color:var(--color-on-dark-soft);">Admin-reviewed companies like Wing Bank, Smart Axiata, and Pathmazing.</p>
               </div>
               <div class="benefit-item">
                 <h4 style="color:#FFFFFF;font-size:0.98rem;margin-bottom:6px;">Zero-Experience Friendly</h4>
-                <p class="text-xs" style="color:#CBD5E1;">Dedicated filters for Year 2–4 internships and student part-time schedules.</p>
+                <p class="text-xs" style="color:var(--color-on-dark-soft);">Dedicated filters for Year 2–4 internships and student part-time schedules.</p>
               </div>
               <div class="benefit-item">
                 <h4 style="color:#FFFFFF;font-size:0.98rem;margin-bottom:6px;">Transparent Salaries</h4>
-                <p class="text-xs" style="color:#CBD5E1;">Clear monthly internship stipends and junior salary ranges upfront.</p>
+                <p class="text-xs" style="color:var(--color-on-dark-soft);">Clear monthly internship stipends and junior salary ranges upfront.</p>
               </div>
               <div class="benefit-item">
                 <h4 style="color:#FFFFFF;font-size:0.98rem;margin-bottom:6px;">Skill & Project Highlighting</h4>
-                <p class="text-xs" style="color:#CBD5E1;">Showcase GitHub repos and academic capstone projects directly to recruiters.</p>
+                <p class="text-xs" style="color:var(--color-on-dark-soft);">Showcase GitHub repos and academic capstone projects directly to recruiters.</p>
               </div>
             </div>
           </div>
@@ -484,10 +485,10 @@ function renderAboutPage() {
     <main class="section">
       <div class="container" style="max-width:960px;">
         <div class="card" style="padding:36px;">
-          <span class="badge badge-blue">About CareerConnect</span>
+          <span class="badge badge-blue">About InternLens KH</span>
           <h1 style="font-size:2rem;margin-top:12px;">Empowering All University Students in Cambodia</h1>
           <p class="text-muted mt-md" style="font-size:1rem;">
-            CareerConnect is a modern student job and internship platform designed to bridge the gap between university classrooms and Cambodia’s digital industry.
+            InternLens KH is a modern student job and internship platform designed to bridge the gap between university classrooms and Cambodia’s digital industry.
           </p>
 
           <div class="grid grid-3 mt-lg">
@@ -525,7 +526,7 @@ function renderAboutPage() {
 function openAuthModal(mode = 'login') {
   const isLogin = mode === 'login';
   openModal({
-    title: isLogin ? 'Welcome Back to CareerConnect' : 'Create Your CareerConnect Account',
+    title: isLogin ? 'Welcome Back to InternLens KH' : 'Create Your InternLens KH Account',
     bodyHtml: `
       <div class="tabs" style="margin-bottom:16px;">
         <button type="button" class="tab-btn ${isLogin ? 'active' : ''}" id="auth-tab-login">Login</button>
@@ -543,12 +544,12 @@ function openAuthModal(mode = 'login') {
         ${!isLogin ? `
           <div class="form-group">
             <label class="form-label">Full Name / Company Name <span class="req">*</span></label>
-            <input type="text" class="form-control" id="auth-name" placeholder="e.g. Sokha Chan or Wing Bank" required />
+            <input type="text" class="form-control" id="auth-name" placeholder="e.g. Vireak Jame or Wing Bank" required />
           </div>
         ` : ''}
         <div class="form-group">
           <label class="form-label">Email Address <span class="req">*</span></label>
-          <input type="email" class="form-control" id="auth-email" value="${isLogin ? 'sokha.chan@student.edu.kh' : ''}" placeholder="name@university.edu.kh" required />
+          <input type="email" class="form-control" id="auth-email" value="${isLogin ? 'vireak.jame@student.edu.kh' : ''}" placeholder="name@university.edu.kh" required />
         </div>
         <div class="form-group">
           <label class="form-label">Password <span class="req">*</span></label>
@@ -567,7 +568,7 @@ function openAuthModal(mode = 'login') {
     closeModal();
     if (role === 'student') {
       switchRole('student', 'student-dashboard');
-      showToast(isLogin ? 'Signed in as Sokha Chan (University Student)' : 'Student account created! Welcome to CareerConnect.');
+      showToast(isLogin ? 'Signed in as Vireak Jame (University Student)' : 'Student account created! Welcome to InternLens KH.');
     } else if (role === 'company') {
       switchRole('company', 'company-dashboard');
       showToast(isLogin ? 'Signed in as Wing Bank (Company Portal)' : 'Company account registered!');

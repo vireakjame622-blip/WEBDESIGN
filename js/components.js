@@ -68,7 +68,7 @@ function getCompany(companyId) {
   return AppState.companies.find(c => c.id === companyId) || {
     name: 'Partner Company',
     initials: 'PC',
-    color: '#2563EB',
+    color: 'var(--color-primary)',
     industry: 'Technology',
     location: 'Phnom Penh',
     verified: true
@@ -113,11 +113,25 @@ function jobTypeBadge(type) {
   return `<span class="badge ${map[type] || 'badge-navy'}">${escapeHtml(type)}</span>`;
 }
 
+function renderBrandMark(size = 28) {
+  return `
+    <span class="brand-mark" aria-hidden="true">
+      <svg width="${size}" height="${size}" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3.5 3.5H11.375V6.5625H6.5625V11.375H3.5V3.5Z" fill="currentColor"/>
+        <path d="M24.5 24.5H16.625V21.4375H21.4375V16.625H24.5V24.5Z" fill="currentColor"/>
+        <path d="M15.5312 8.3125H12.4688V19.6875H15.5312V8.3125Z" fill="currentColor"/>
+        <path d="M21.4375 6.5625H18.375V9.625H21.4375V6.5625Z" fill="var(--color-logo-accent, #D94826)"/>
+      </svg>
+    </span>
+  `;
+}
+
 function renderBrandLogo(clickable = true) {
   return `
     <button type="button" class="brand-logo" ${clickable ? 'data-nav="landing"' : ''}>
-      <span class="brand-mark">${icon('briefcase')}</span>
-      <span>Career<em>Connect</em></span>
+      ${renderBrandMark(28)}
+      <span class="brand-wordmark">InternLens</span>
+      <span class="brand-kh-badge">KH</span>
     </button>
   `;
 }
@@ -167,7 +181,7 @@ function computeSkillMatch(job, customSkills = null) {
 function renderCompanyLogo(company, size = 'md') {
   const safeName = escapeHtml(company.name || 'Company');
   const safeInitials = escapeHtml(company.initials || 'CO');
-  const bg = company.color || '#2563EB';
+  const bg = company.color || 'var(--color-primary)';
   const sizeClass = size === 'md' ? '' : `company-logo-${size}`;
 
   if (company.logo) {
