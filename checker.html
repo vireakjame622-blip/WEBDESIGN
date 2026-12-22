@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill-Gap Checker — InternLens KH</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/checker.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="index.html">
+      <img class="brand-icon" src="assets/logo.png" alt="InternLens logo">
+      <span>InternLens</span>
+      <span class="brand-kh">KH</span>
+    </a>
+    <nav class="nav-pills">
+      <a href="index.html">Overview</a>
+      <a href="explorer.html">Explore</a>
+      <a href="checker.html" class="active">Skill-Gap Checker</a>
+    </nav>
+    <div class="nav-badge" id="nav-skills-badge">0 skills active</div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="section-row">
+      <div>
+        <h1>Skill-Gap Checker</h1>
+        <p class="muted">Check your current skills to calculate your readiness score. Checked skills are not saved.</p>
+      </div>
+    </div>
+
+    <div class="checker-grid">
+      <section class="panel-card">
+        <div class="score-header">
+          <div class="score-ring" id="score-percent">0%</div>
+          <div>
+            <div class="muted">Readiness Score</div>
+            <h2 id="summary-role">Role Title</h2>
+            <p class="muted" id="summary-advice">Focus on missing mandatory skills first.</p>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="score-bar"></div>
+        </div>
+
+        <div class="ledger">
+          <div class="ledger-row">
+            <span>Mandatory matched (× 2 pts)</span>
+            <strong id="mandatory-math">0 / 3 = 0 pts</strong>
+          </div>
+          <div class="ledger-row">
+            <span>Preferred matched (× 1 pt)</span>
+            <strong id="preferred-math">0 / 2 = 0 pts</strong>
+          </div>
+          <div class="ledger-row">
+            <span>Total Score</span>
+            <strong id="total-math">0 / 8 pts (0%)</strong>
+          </div>
+        </div>
+
+        <div class="gap-group">
+          <div class="gap-head gap-danger">
+            <span>Missing Mandatory Skills (Priority)</span>
+            <span id="missing-m-count">0</span>
+          </div>
+          <div class="tag-row" id="missing-m-tags"></div>
+        </div>
+
+        <div class="gap-group">
+          <div class="gap-head">
+            <span>Missing Preferred Skills</span>
+            <span id="missing-p-count">0</span>
+          </div>
+          <div class="tag-row" id="missing-p-tags"></div>
+        </div>
+
+        <div class="gap-group">
+          <div class="gap-head">
+            <span>Matched Skills</span>
+            <span id="matched-count">0</span>
+          </div>
+          <div class="tag-row" id="matched-tags"></div>
+        </div>
+      </section>
+
+      <aside class="panel-card">
+        <div>
+          <label for="job-select"><strong>1. Target Internship Posting</strong></label>
+          <div class="space-top">
+            <select id="job-select" class="text-input"></select>
+          </div>
+        </div>
+
+        <div class="space-top">
+          <div class="field-head">
+            <strong>2. Your Current Skills</strong>
+            <div class="right-controls">
+              <button type="button" id="btn-baseline" class="btn btn-sm">Year 2 CS Baseline</button>
+              <button type="button" id="btn-uncheck" class="btn btn-sm">Uncheck All</button>
+            </div>
+          </div>
+          <div class="checklist-grid" id="skills-checklist"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="index.html">
+          <img class="brand-icon" src="assets/logo.png" alt="InternLens logo">
+          <span>InternLens</span>
+          <span class="brand-kh">KH</span>
+        </a>
+        <p class="footer-text">Standardized tech internship listings and skill-gap readiness benchmarks for Phnom Penh.</p>
+        <p class="footer-note">Phnom Penh, Cambodia</p>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Platform</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="explorer.html">Explore Internships</a></li>
+          <li><a href="checker.html">Skill-Gap Checker</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Role Tracks</h4>
+        <ul class="footer-links">
+          <li><a href="explorer.html">Data / BI</a></li>
+          <li><a href="explorer.html">Frontend</a></li>
+          <li><a href="explorer.html">Backend / Full-Stack</a></li>
+          <li><a href="explorer.html">QA / IT Support</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Coverage</h4>
+        <p class="footer-text">16 Phnom Penh tech employers</p>
+        <p class="footer-text">Mandatory & preferred skills</p>
+        <p class="footer-text">Transparent readiness scoring</p>
+        <p class="footer-text">No account required</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 InternLens KH. All rights reserved.</span>
+      <span>Privacy-first · Runs locally in your browser</span>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/checker.js"></script>
+</body>
+</html>
