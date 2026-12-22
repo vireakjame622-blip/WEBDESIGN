@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore — InternLens KH</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/explorer.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="index.html">
+      <img class="brand-icon" src="assets/logo.png" alt="InternLens logo">
+      <span>InternLens</span>
+      <span class="brand-kh">KH</span>
+    </a>
+    <nav class="nav-pills">
+      <a href="index.html">Overview</a>
+      <a href="explorer.html" class="active">Explore</a>
+      <a href="checker.html">Skill-Gap Checker</a>
+    </nav>
+    <div class="nav-badge" id="nav-count">13 postings</div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="section-row">
+      <div>
+        <h1>Internship Explorer</h1>
+        <p class="muted" id="result-text">Showing 0 postings</p>
+      </div>
+    </div>
+
+    <section class="filter-card">
+      <input type="text" id="search-input" class="text-input" placeholder="Search a skill, company, or role (e.g. SQL, Wing Bank, React)">
+      <div class="filter-controls">
+        <div class="track-pills" id="track-pills">
+          <button type="button" class="pill-btn active" id="track-all">All</button>
+          <button type="button" class="pill-btn" id="track-data">Data / BI</button>
+          <button type="button" class="pill-btn" id="track-frontend">Frontend</button>
+          <button type="button" class="pill-btn" id="track-backend">Backend / Full-Stack</button>
+          <button type="button" class="pill-btn" id="track-qa">QA / IT Support</button>
+        </div>
+
+        <div class="right-controls">
+          <select id="payment-select" class="select-box">
+            <option value="All">All payment</option>
+            <option value="Paid">Paid</option>
+            <option value="Not Stated">Not Stated</option>
+          </select>
+          <button type="button" id="btn-cards" class="btn btn-primary btn-sm">Cards</button>
+          <button type="button" id="btn-table" class="btn btn-sm">Table</button>
+          <button type="button" id="btn-clear" class="btn btn-sm">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="jobs-grid" class="jobs-grid"></section>
+
+    <section id="table-card" class="table-card">
+      <table class="data-table" id="jobs-table">
+        <tr>
+          <th>Role and Company</th>
+          <th>Track</th>
+          <th>Location</th>
+          <th>Payment</th>
+          <th>Mandatory Skills</th>
+          <th>Action</th>
+        </tr>
+      </table>
+    </section>
+
+    <div id="empty-box" class="empty-box">
+      <h3>No matching postings</h3>
+      <p class="muted">Change your search or clear the filters to see all roles.</p>
+      <div class="space-top">
+        <button type="button" id="btn-empty-clear" class="btn btn-primary btn-sm">Show All Roles</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="index.html">
+          <img class="brand-icon" src="assets/logo.png" alt="InternLens logo">
+          <span>InternLens</span>
+          <span class="brand-kh">KH</span>
+        </a>
+        <p class="footer-text">Standardized tech internship listings and skill-gap readiness benchmarks for Phnom Penh.</p>
+        <p class="footer-note">Phnom Penh, Cambodia</p>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Platform</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="explorer.html">Explore Internships</a></li>
+          <li><a href="checker.html">Skill-Gap Checker</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Role Tracks</h4>
+        <ul class="footer-links">
+          <li><a href="explorer.html">Data / BI</a></li>
+          <li><a href="explorer.html">Frontend</a></li>
+          <li><a href="explorer.html">Backend / Full-Stack</a></li>
+          <li><a href="explorer.html">QA / IT Support</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Coverage</h4>
+        <p class="footer-text">16 Phnom Penh tech employers</p>
+        <p class="footer-text">Mandatory & preferred skills</p>
+        <p class="footer-text">Transparent readiness scoring</p>
+        <p class="footer-text">No account required</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 InternLens KH. All rights reserved.</span>
+      <span>Privacy-first · Runs locally in your browser</span>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/explorer.js"></script>
+</body>
+</html>
