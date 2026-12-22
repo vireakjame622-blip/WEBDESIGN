@@ -1,0 +1,8 @@
+node_modules/
+internlen-motion/node_modules/
+internlen-motion/output/
+backend/internlens.db
+backend/uploads/
+*.zip
+.DS_Store
+Thumbs.db

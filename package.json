@@ -1,0 +1,13 @@
+{
+  "name": "internlens-kh-fullstack",
+  "version": "2.0.0",
+  "private": true,
+  "description": "InternLens KH – Full-Stack Student Job & Internship Platform (Vanilla JS SPA + Node.js REST API + SQLite)",
+  "scripts": {
+    "start": "node server.js",
+    "reset-db": "node -e \"require('./backend/db').seedDatabase(true); console.log('Database reset complete.');\""
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
