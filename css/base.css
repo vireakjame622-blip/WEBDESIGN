@@ -1,3 +1,9 @@
+/* ==================================================
+   base.css — Shared Styles for ALL 3 Pages
+   Used by: index.html, explorer.html, checker.html
+   ================================================== */
+
+/* === 1. Reset & Base Typography === */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -34,6 +40,7 @@ img {
   display: block;
 }
 
+/* === 2. Top Navbar & Page Wrapper === */
 .navbar {
   width: 100%;
   background-color: #141619;
@@ -112,11 +119,37 @@ img {
   flex: 1;
 }
 
+/* === 3. Shared Text, Layout & Utility Classes === */
 .muted {
   color: #55514E;
   font-size: 0.94rem;
 }
 
+.section-block {
+  margin-bottom: 28px;
+}
+
+.section-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.right-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.space-top {
+  margin-top: 18px;
+}
+
+/* === 4. Shared Inputs & Buttons === */
 .text-input {
   width: 100%;
   padding: 10px 14px;
@@ -158,26 +191,7 @@ img {
   font-size: 0.84rem;
 }
 
-.section-block {
-  margin-bottom: 28px;
-}
-
-.section-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
-  flex-wrap: wrap;
-}
-
-.right-controls {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
+/* === 5. Shared Skill Tags === */
 .tag-row {
   display: flex;
   align-items: center;
@@ -213,6 +227,7 @@ img {
   color: #166534;
 }
 
+/* === 6. Site Footer === */
 .site-footer {
   width: 100%;
   background-color: #141619;
@@ -280,10 +295,7 @@ img {
   color: #8E8A82;
 }
 
-.space-top {
-  margin-top: 18px;
-}
-
+/* === 7. Shared Responsive Breakpoints === */
 @media (max-width: 900px) {
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);

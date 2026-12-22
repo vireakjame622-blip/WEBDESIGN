@@ -1,3 +1,9 @@
+/* ==================================================
+   explorer.css — Internship Explorer Page Styles
+   Used by: explorer.html
+   ================================================== */
+
+/* === 1. Filter Bar, Track Pills & Payment Select === */
 .filter-card {
   background-color: #FFFFFF;
   border: 1px solid #E4E2DC;
@@ -52,6 +58,7 @@
   color: #1F2328;
 }
 
+/* === 2. Job Cards Grid === */
 .jobs-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -98,6 +105,7 @@
   color: #141619;
 }
 
+/* === 3. Company Logos & Payment Badges === */
 .logo-box {
   width: 44px;
   height: 44px;
@@ -151,6 +159,7 @@
   color: #92400E;
 }
 
+/* === 4. Skill Rows inside Job Cards === */
 .skills-group {
   display: flex;
   flex-direction: column;
@@ -175,6 +184,7 @@
   color: #BE3F24;
 }
 
+/* === 5. Expandable Details & Card Footer === */
 .job-details {
   display: none;
   background-color: #F9F8F5;
@@ -201,6 +211,7 @@
   flex-wrap: wrap;
 }
 
+/* === 6. Table View === */
 .table-card {
   display: none;
   background-color: #FFFFFF;
@@ -237,6 +248,7 @@
   gap: 10px;
 }
 
+/* === 7. Empty Search State === */
 .empty-box {
   display: none;
   background-color: #FFFFFF;
@@ -246,6 +258,7 @@
   text-align: center;
 }
 
+/* === 8. Explorer Responsive === */
 @media (max-width: 900px) {
   .jobs-grid {
     grid-template-columns: 1fr;

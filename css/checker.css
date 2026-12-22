@@ -1,3 +1,9 @@
+/* ==================================================
+   checker.css — Skill-Gap Checker Page Styles
+   Used by: checker.html
+   ================================================== */
+
+/* === 1. Two-Column Checker Layout === */
 .checker-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -13,6 +19,7 @@
   box-shadow: 0 2px 6px rgba(20, 22, 25, 0.04);
 }
 
+/* === 2. Score Ring & Progress Bar === */
 .score-header {
   display: flex;
   align-items: center;
@@ -50,6 +57,7 @@
   background-color: #BE3F24;
 }
 
+/* === 3. Math Ledger & Skill-Gap Groups === */
 .ledger {
   margin-bottom: 18px;
 }
@@ -78,6 +86,7 @@
   color: #BE3F24;
 }
 
+/* === 4. Interactive Skill Checklist === */
 .field-head {
   display: flex;
   justify-content: space-between;
@@ -124,6 +133,7 @@
   color: #BE3F24;
 }
 
+/* === 5. Checker Responsive === */
 @media (max-width: 900px) {
   .checker-grid {
     grid-template-columns: 1fr;

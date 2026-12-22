@@ -1,3 +1,9 @@
+/* ==================================================
+   overview.css — Overview Landing Page Styles
+   Used by: index.html
+   ================================================== */
+
+/* === 1. Hero Card & Search Row === */
 .hero-card {
   width: 100%;
   background-color: #FFFFFF;
@@ -31,6 +37,7 @@
   flex: none;
 }
 
+/* === 2. Quick-Search Skill Chips === */
 .quick-row {
   display: flex;
   align-items: center;
@@ -53,6 +60,7 @@
   color: #BE3F24;
 }
 
+/* === 3. Live Stat Cards === */
 .stat-stack {
   display: flex;
   flex-direction: column;
@@ -84,6 +92,7 @@
   color: #55514E;
 }
 
+/* === 4. Phnom Penh Employer Pills === */
 .employer-list {
   display: flex;
   gap: 10px;
@@ -113,6 +122,7 @@
   object-fit: contain;
 }
 
+/* === 5. Career Track Cards === */
 .tracks-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -149,6 +159,7 @@
   font-weight: bold;
 }
 
+/* === 6. Overview Responsive === */
 @media (max-width: 900px) {
   .hero-card {
     grid-template-columns: 1fr;
